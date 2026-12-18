@@ -187,8 +187,8 @@ const mainPageText = {
     ru: 'Ключевые достижения',
   },
   'key-achievements-odata': {
-    en: "Built an OData integration with 1C that handled 200,000+ operations in one month with a 99.7% success rate.",
-    ru: "Разработал интеграцию с 1С по OData. За месяц система обработала более 200 тыс. операций, из них 99,7% успешно.",
+    en: "Built an OData integration with 1C that handled 200,000+ operations with a 99.7% success rate.",
+    ru: "Разработал интеграцию с 1С по OData. Из 200 тыс.+ операций обмена 99,7% завершились успешно.",
   },
   'key-achievements-automation': {
     en: "Automated invoicing and payment allocation, cutting the payment polling interval from 60 to 5 minutes.",
