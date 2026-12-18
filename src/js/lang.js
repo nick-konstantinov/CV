@@ -22,6 +22,46 @@ const commercialExperience = experience.getExperienceValue('2023-12');
 
 // Text for main page
 const mainPageText = {
+  'meta-description': {
+    en: "Full-stack developer specializing in Angular, React, TypeScript, Python and Django. Explore my projects, ERP integrations and experience in HR and billing automation.",
+    ru: "Full-stack разработчик на Angular, React, TypeScript, Python и Django. Мои проекты, интеграции с ERP и опыт автоматизации кадрового учёта и расчётов с клиентами.",
+  },
+  'alt-preview': {
+    en: 'Mikita Kanstantsinau, Full-stack Developer. Angular, React, TypeScript, Python and Django.',
+    ru: 'Никита Константинов, Full-stack разработчик. Angular, React, TypeScript, Python и Django.',
+  },
+  'alt-photo': {
+    en: "Mikita Kanstantsinau",
+    ru: "Никита Константинов",
+  },
+  'alt-react-2026-q2': {
+    en: "RS School React 2026 Q2 certificate (PDF)",
+    ru: "Сертификат RS School по React, 2026 Q2 (PDF)",
+  },
+  'alt-cctv': {
+    en: "CCTV installation company website",
+    ru: "Сайт компании по установке видеонаблюдения",
+  },
+  'alt-blagovet': {
+    en: "BlagoVet veterinary clinic website",
+    ru: "Сайт ветеринарного кабинета «БлагоВет»",
+  },
+  'alt-book-shop': {
+    en: "Book Shop online bookstore",
+    ru: "Интернет-магазин Book Shop",
+  },
+  'alt-english-for-kids': {
+    en: "English for Kids language learning app",
+    ru: "Приложение для изучения английского English for Kids",
+  },
+  'alt-shopping-list': {
+    en: "Shopping List app",
+    ru: "Приложение «Список покупок»",
+  },
+  'alt-movie-catalog': {
+    en: "Movie catalog app",
+    ru: "Приложение «Каталог фильмов»",
+  },
   'cert-title': {
     en: "Certificates",
     ru: "Сертификаты",
@@ -67,8 +107,8 @@ const mainPageText = {
     ru: 'Константинов',
   },
   'professional-title': {
-    en: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
-    ru: "Full-stack разработчик | Angular, React, TypeScript, Python, Django",
+    en: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
+    ru: "Full-stack разработчик | Angular, React, TypeScript, Python, Django",
   },
   'archicrm-title': {
     en: "ArchiCRM – Full-stack Developer (React / Python)",
@@ -682,8 +722,10 @@ else module.exports = mainPageText;
 function changeLangAnimatedGrouped() {
   document.documentElement.lang = currentLang;
   const name = `${mainPageText['first-name'][currentLang]} ${mainPageText['last-name'][currentLang]}`;
-  const role = mainPageText['professional-title'][currentLang].split(' | ')[0];
+  const role = mainPageText['professional-title'][currentLang].split('|')[0].trim();
   document.title = `${name} | ${role}`;
+
+  document.querySelector('meta[property="og:title"]').content = document.title;
 
   const groups = document.querySelectorAll('[data-lang-group]');
 
@@ -707,7 +749,7 @@ function changeLangAnimatedGrouped() {
   });
 
   document
-    .querySelectorAll('[data-lang-attr-placeholder], [data-lang-attr-aria-label], [data-lang-attr-title]')
+    .querySelectorAll('[data-lang-attr-placeholder], [data-lang-attr-aria-label], [data-lang-attr-title], [data-lang-attr-alt], [data-lang-attr-content]')
     .forEach(el => {
       Array.from(el.attributes).forEach(attr => {
         if (!attr.name.startsWith('data-lang-attr-')) return;
@@ -720,8 +762,20 @@ function changeLangAnimatedGrouped() {
     });
 }
 
-// Change language
-if (browser) changeLangAnimatedGrouped();
+if (browser) {
+  changeLangAnimatedGrouped();
+
+  // Balanced lines can be narrower than the block containing them.
+  const title = document.querySelector('.header__professional');
+  const range = document.createRange();
+  const updateLine = () => {
+    range.selectNodeContents(title);
+    title.style.setProperty('--title-width', range.getBoundingClientRect().width + 'px');
+  };
+  new ResizeObserver(updateLine).observe(title);
+  new MutationObserver(updateLine).observe(title, { childList: true });
+  document.fonts.ready.then(updateLine);
+}
 
 function removeActiveClass(arr, activeClass) {
   arr.forEach(elem => {

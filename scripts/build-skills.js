@@ -27,7 +27,7 @@ function indent(text, spaces) {
 
 function renderGroup({ en, ru, items }) {
   return `<section class="skills__group">
-  <h4 class="skills__heading" ${bilingual(en, ru)}</h4>
+  <h3 class="skills__heading" ${bilingual(en, ru)}</h3>
   <ul class="skills__list">
 ${indent(items.map(renderSkill).join('\n'), 4)}
   </ul>

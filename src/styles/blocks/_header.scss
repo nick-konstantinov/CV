@@ -109,40 +109,39 @@
                 width: 100%;
                 left: 0;
             }
-
-            &::after {
-                content: "";
-                width: 81%;
-                height: 1px;
-                position: absolute;
-                left: 4px;
-                bottom: 0;
-                background: var(--color-black);
-
-                @include desktop {
-                    width: 50rem;
-                }
-
-                @include laptop {
-                    width: 100%;
-                    left: 0
-                }
-            }
         }
     }
 
     &__professional {
+        width: fit-content;
+        margin-left: 7px;
         position: relative;
-        left: 7px;
+        padding-top: 1.2rem;
+        line-height: 1.3;
         font-size: 1.5rem;
         font-weight: 100;
-        letter-spacing: 0.3rem;
-        margin-top: 1.2rem;
+        letter-spacing: 0.15rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            margin-inline: auto;
+            width: var(--title-width, 100%);
+            height: 1px;
+            background: var(--color-black);
+        }
 
         @include desktop {
-            width: 90%;
-            margin-top: 0.7rem;
+            padding-top: 0.7rem;
             font-size: 1.3rem;
+            letter-spacing: 0.075rem;
+        }
+
+        @include laptop {
+            margin-inline: auto;
+            text-wrap: balance;
+            letter-spacing: 0.3rem;
         }
 
         @include mobile {

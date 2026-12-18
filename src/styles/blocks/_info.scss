@@ -16,6 +16,12 @@
         text-transform: uppercase;
     }
 
+    @media (min-width: 1001px) and (max-width: 1200px) {
+        &__short &__title {
+            margin-inline: -1rem;
+        }
+    }
+
     &__sub-title {
         padding-top: 0.7rem;
         display: inline-block;
