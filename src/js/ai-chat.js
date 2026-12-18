@@ -84,10 +84,51 @@
     suggestionsEl.style.display = 'none';
   }
 
+  function skillDurations(text) {
+    const normalize = value => value.toLowerCase()
+      .replace(/1\s*[сc]/g, '1c').replace(/зуп/g, 'zup')
+      .replace(/[^a-zа-яё0-9]+/g, ' ').trim();
+    const aliases = {
+      '1c zup': ['zup', '1czup'],
+      'django rest framework': ['drf'],
+      'react native': ['rn', 'reactnative'],
+      'react testing library': ['rtl'],
+      'redux toolkit rtk query': ['redux', 'redux toolkit', 'rtk query'],
+      'next js': ['nextjs'],
+      'javascript': ['js'],
+      'typescript': ['ts'],
+      'postgresql': ['postgres'],
+    };
+    const terms = new Map();
+    let maxWords = 1;
+    document.querySelectorAll('#skills-list .skills__item').forEach(item => {
+      const name = item.querySelector('.skills__item-label').textContent.trim();
+      const key = normalize(name);
+      const duration = item.querySelector('.skills__item-years').textContent;
+      for (const term of [key, ...(aliases[key] || [])]) {
+        terms.set(term, name + ' — ' + duration);
+        maxWords = Math.max(maxWords, term.split(' ').length);
+      }
+    });
+    // Consume the longest name at each position so "React and React Native" retains both.
+    const words = normalize(text).split(' ');
+    const matches = new Set();
+    for (let i = 0; i < words.length; i++) {
+      for (let size = Math.min(maxWords, words.length - i); size > 0; size--) {
+        const match = terms.get(words.slice(i, i + size).join(' '));
+        if (!match) continue;
+        matches.add(match);
+        i += size - 1;
+        break;
+      }
+    }
+    return [...matches].join(', ');
+  }
+
   function offlineReply(text) {
     const ru = getLang() === 'ru';
     const prefix = ru ? 'ИИ временно недоступен. Из резюме: ' : 'AI is temporarily unavailable. From the CV: ';
-    if (/contact|get in touch|reach him|связ|написать|email|почт|телеграм|telegram/i.test(text)) {
+    if (/contact|get in touch|reach him|связаться|связи|контакт|написать|email|почт|телеграм|telegram/i.test(text)) {
       return prefix + 'nick.konstantinov.job@gmail.com · t.me/nick_konstantinov';
     }
     const quote = (...keys) => prefix + keys.map(key => translate(key, '')).join(' ');
@@ -98,6 +139,14 @@
       const qualification = translate('exp__speciality-name-university', '').replace(/&#171;|&#187;/g, '');
       return prefix + translate('exp__institution-name-university', '') + ' (2008–2013). ' + qualification;
     }
+    if (/стаж|опыт|как давно|сколько (?:времени|работает|использует)|год[аы]? работы|лет|месяц|how long|years?|months?|experience|since when/i.test(text)) {
+      const durations = skillDurations(text);
+      if (durations) {
+        return prefix + durations.replace(/\.?$/, '.') + (ru
+          ? ' Примерный стаж может включать обучение и личные проекты.'
+          : ' Estimates may include study and personal projects.');
+      }
+    }
     if (/sharebook/i.test(text)) {
       return prefix + translate('exp__speciality-name-sb', '') + ' (04.2026–06.2026). ' + translate('exp__text-sb-goal-1', '');
     }
@@ -107,23 +156,27 @@
     if (/поддержк|обращени|support|tickets/i.test(text)) return quote('archicrm-goal-6');
     if (/аренд|бронирован|rental|booking/i.test(text)) return quote('archicrm-goal-3');
     if (/ocr|скан|распознаван|scans/i.test(text)) return quote('archicrm-goal-4');
-    if (/зуп|zup|кадров|hiring/i.test(text)) return quote('archicrm-goal-2');
-    if (/счет|счёт|invoice|p95/i.test(text)) return quote('archicrm-goal-1');
+    if (/зуп|zup|кадров|hiring|termination|\bhr\b/i.test(text)) {
+      return /плат[её]ж|оплат|сч[её]т|payment|invoic|1[сc]\s+(?:и|and)\s+/i.test(text)
+        ? quote('key-achievements-automation', 'archicrm-goal-2')
+        : quote('archicrm-goal-2');
+    }
+    if (/сч[её]т|invoic|p95/i.test(text)) {
+      return /оплат|плат[её]ж|payment/i.test(text)
+        ? quote('key-achievements-automation', 'archicrm-goal-1')
+        : quote('archicrm-goal-1');
+    }
     if (/оплат|платеж|платёж|payment/i.test(text)) return quote('key-achievements-automation');
-    if (/1[сc]|odata/i.test(text)) return quote('key-achievements-odata', 'key-achievements-automation');
-    if (/автотест|тестирован|automated tests|testing/i.test(text)) return quote('key-achievements-tests');
+    if (/odata/i.test(text)) return quote('key-achievements-odata', 'key-achievements-automation');
+    if (/1\s*[сc]|интеграци|integrations?/i.test(text)) {
+      return quote('key-achievements-odata', 'key-achievements-automation', 'archicrm-goal-2');
+    }
+    if (/тест|\btests?\b|testing/i.test(text)) return quote('key-achievements-tests');
+    if (/\bai\b|нейросет|искусственн|(?:^|\s)ии(?:\s|[?.!,]|$)/i.test(text)) {
+      return quote('how-i-work__ai-1', 'how-i-work__ai-3').replace(/<span[^>]*>.*?<\/span> /g, '');
+    }
     if (/достижен|результат|achiev|results|impact/i.test(text)) {
       return quote('key-achievements-odata', 'key-achievements-tests', 'key-achievements-platform');
-    }
-    if (/сколько|стаж|лет|месяц|опыт|how long|years|months|experience/i.test(text)) {
-      const normalize = value => value.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, ' ').trim();
-      const query = ' ' + normalize(text) + ' ';
-      const skills = Array.from(document.querySelectorAll('#skills-list .skills__item')).map(item => ({
-        name: item.querySelector('.skills__item-label').textContent,
-        duration: item.querySelector('.skills__item-years').textContent,
-      }));
-      const matches = skills.filter(({name}) => query.includes(' ' + normalize(name) + ' '));
-      if (matches.length) return prefix + matches.map(skill => skill.name + ' — ' + skill.duration).join(', ');
     }
     if (/stack|стек|technolog|технолог|навык|skills/i.test(text)) {
       return prefix + 'Angular, React, TypeScript, RxJS, NgRx, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.';
@@ -132,7 +185,7 @@
       return prefix + translate('archicrm-title', '') + ' (07.2026 — ' + translate('archicrm-present', '') + '). ' +
         translate('archicrm-goal-1', '') + ' ' + translate('archicrm-goal-3', '');
     }
-    if (/experience|опыт|работ|стаж|профил|profile|background|about nick/i.test(text)) {
+    if (/experience|опыт|работ|стаж|профил|profile|background|about nick|сколько лет|how (?:long|many years)/i.test(text)) {
       return quote('profile-text');
     }
     return translate('ai-chat__error', 'Please try again later.');
