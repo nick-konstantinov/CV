@@ -14,7 +14,8 @@ function checkBrowserLang() {
 
 // The chat API reads the same translations without initializing the browser UI.
 const browser = typeof document !== 'undefined';
-let currentLang = browser ? localStorage.getItem('language') || checkBrowserLang() || 'en' : 'en';
+const savedLang = browser && localStorage.getItem('language');
+let currentLang = arrLangs.includes(savedLang) ? savedLang : (browser && checkBrowserLang()) || 'en';
 const langBtns = browser ? document.querySelectorAll('[data-btn]') : [];
 const experience = browser ? { getExperienceValue, formatExperienceLong } : require('./experience');
 const commercialExperience = experience.getExperienceValue('2023-12');
@@ -55,7 +56,7 @@ const mainPageText = {
   },
   'archicrm-goal-6': {
     en: "Provided daily production support and resolved 390 tickets, 96% on the day they were submitted.",
-    ru: "Ежедневно поддерживал пользователей CRM. Решил 390 обращений, 96% из них — в день регистрации.",
+    ru: "Ежедневно поддерживал пользователей CRM. Закрыл 390 обращений, 96% из них — в день регистрации.",
   },
   'first-name': {
     en: 'Mikita',
@@ -163,15 +164,15 @@ const mainPageText = {
   },
   'work-examples__subtitle-layout': {
     en: 'Layout',
-    ru: 'Верстка',
+    ru: 'Вёрстка',
   },
   'work-examples__subtitle-js': {
-    en: 'Web-apps | js',
-    ru: 'Веб-прилож. | js',
+    en: 'Web Applications | JavaScript',
+    ru: 'Веб-приложения | JavaScript',
   },
   'work-examples__subtitle-angular': {
-    en: 'Web-apps | angular',
-    ru: 'Веб-прилож. | angular',
+    en: 'Web Applications | Angular',
+    ru: 'Веб-приложения | Angular',
   },
   'awards-title': {
     en: 'Awards',
@@ -226,8 +227,8 @@ const mainPageText = {
     ru: '&#171;Организация и управление производством&#187; | Инженер',
   },
   'exp__institution-name-university': {
-    en: 'Gomel State Technical University named after P.O. Sukhoi',
-    ru: 'Гомельский государственный технический университет имени П.О.Сухого',
+    en: 'Gomel State Technical University named after P. O. Sukhoi',
+    ru: 'Гомельский государственный технический университет имени П. О. Сухого',
   },
   'exp__subtitle-additional': {
     en: 'Additional education',
@@ -242,44 +243,44 @@ const mainPageText = {
     ru: 'Июль 2026',
   },
   'exp__date-from-upskill': {
-    en: 'December, 2022',
-    ru: 'Декабрь, 2022',
+    en: 'December 2022',
+    ru: 'Декабрь 2022',
   },
   'exp__date-to-upskill': {
-    en: 'August, 2023',
-    ru: 'Август, 2023',
+    en: 'August 2023',
+    ru: 'Август 2023',
   },
   'exp__speciality-name-upskill': {
     en: 'Online training course &#171;UpSkill Me&#187; | JS | Front-End',
     ru: 'Онлайн-курс &#171;UpSkill Me&#187; | JS | Front-End',
   },
-  'exp__date-it-fundementals': {
-    en: 'November, 2022',
-    ru: 'Ноябрь, 2022',
+  'exp__date-it-fundamentals': {
+    en: 'November 2022',
+    ru: 'Ноябрь 2022',
   },
-  'exp__speciality-name-it-fundementals': {
+  'exp__speciality-name-it-fundamentals': {
     en: 'Online training course &#171;IT Fundamentals&#187; | &#171;Basics of Computer Science. Basics of Programming. Math for IT&#187;',
-    ru: 'Онлайн курс &#171;IT Fundamentals&#187; «Основы информатики | Основы программирования | Математика для ИТ&#187;',
+    ru: 'Онлайн-курс &#171;IT Fundamentals&#187; | &#171;Основы информатики | Основы программирования | Математика для ИТ&#187;',
   },
   'exp__date-from-sl': {
-    en: 'March, 2022',
-    ru: 'Март, 2022',
+    en: 'March 2022',
+    ru: 'Март 2022',
   },
   'exp__date-to-sl': {
-    en: 'April, 2022',
-    ru: 'Апрель, 2022',
+    en: 'April 2022',
+    ru: 'Апрель 2022',
   },
   'exp__speciality-name-sl': {
     en: 'Online training course &#171;HTML5&#187; | &#171;CSS3&#187;',
-    ru: 'Онлайн курс &#171;HTML5&#187; | &#171;CSS3&#187;',
+    ru: 'Онлайн-курс &#171;HTML5&#187; | &#171;CSS3&#187;',
   },
   'exp__date-from-itc': {
-    en: 'July, 2021',
-    ru: 'Июль, 2021',
+    en: 'July 2021',
+    ru: 'Июль 2021',
   },
   'exp__date-to-itc': {
-    en: 'January, 2022',
-    ru: 'Январь, 2022',
+    en: 'January 2022',
+    ru: 'Январь 2022',
   },
   'exp__speciality-name-itc': {
     en: 'Training course &#171;Basic knowledge of programming and algorithm knowledge using C language and JS&#187;',
@@ -294,7 +295,7 @@ const mainPageText = {
     ru: 'Обучение профессии &#171;Оператор ЭВМ&#187;',
   },
   'exp__institution-name-upk': {
-    en: 'Educational Institution &#171;Inter-School UPK№1&#187; | Gomel',
+    en: 'Educational Institution &#171;Inter-School UPK №1&#187; | Gomel',
     ru: 'УО &#171;Межшкольный УПК №1&#187;',
   },
   'detailed-title-work-exp': {
@@ -323,7 +324,7 @@ const mainPageText = {
   },
   'exp__text-sb-goal-2': {
     en: 'Built reusable widgets (book feed with grid and loading/error/empty states, profile header) following Feature-Sliced Design.',
-    ru: 'Разработал переиспользуемые виджеты (лента книг с грид-версткой и состояниями загрузки/ошибки/пустоты, шапка профиля) по методологии Feature-Sliced Design.',
+    ru: 'Разработал переиспользуемые виджеты (лента книг с грид-вёрсткой и состояниями загрузки/ошибки/пустоты, шапка профиля) по методологии Feature-Sliced Design.',
   },
   'exp__text-sb-goal-3': {
     en: 'Implemented data fetching with RTK Query and MSW mocks, and extracted shared utilities.',
@@ -373,7 +374,7 @@ const mainPageText = {
     en: 'Description:',
     ru: 'Описание:',
   },
-  'exp__institution-name-it-fundementals': {
+  'exp__institution-name-it-fundamentals': {
     en: 'EPAM Learn Platform',
     ru: 'EPAM Learn Platform',
   },
@@ -419,7 +420,7 @@ const mainPageText = {
   },
   'exp__text-fl-goal-1': {
     en: 'Implemented responsive layouts and interactive elements (burger menus, pop-ups, forms with validation).',
-    ru: 'Реализовал адаптивную верстку и интерактивные элементы (бургер-меню, поп-апы, формы с валидацией).',
+    ru: 'Реализовал адаптивную вёрстку и интерактивные элементы (бургер-меню, поп-апы, формы с валидацией).',
   },
   'exp__institution-name-llc-prom': {
     en: 'LLC &#171;Prompodgotovka&#187; | Gomel',
@@ -439,7 +440,7 @@ const mainPageText = {
   },
   'exp__institution-name-centrolit': {
     en: 'OJSC &#171;Gomel Foundry &#171;CENTROLIT&#187; | Gomel',
-    ru: 'ОАО &#171;Гомельский литейных завод &#171;ЦЕНТРОЛИТ&#187; | Гомель',
+    ru: 'ОАО &#171;Гомельский литейный завод &#171;ЦЕНТРОЛИТ&#187; | Гомель',
   },
   'references-title': {
     en: 'References',
@@ -459,7 +460,7 @@ const mainPageText = {
   },
   'references-name-prozorov': {
     en: 'Andrey Prozorov',
-    ru: 'Андей Прозоров',
+    ru: 'Андрей Прозоров',
   },
   'title-key-skills': {
     en: 'Skills',
@@ -679,6 +680,11 @@ else module.exports = mainPageText;
 })();
 
 function changeLangAnimatedGrouped() {
+  document.documentElement.lang = currentLang;
+  const name = `${mainPageText['first-name'][currentLang]} ${mainPageText['last-name'][currentLang]}`;
+  const role = mainPageText['professional-title'][currentLang].split(' | ')[0];
+  document.title = `${name} | ${role}`;
+
   const groups = document.querySelectorAll('[data-lang-group]');
 
   groups.forEach(group => {

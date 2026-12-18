@@ -834,15 +834,26 @@ p {
     display: none;
   }
 }
-.contacts__item-text--email::after {
-  top: 1rem;
-  right: -1.2rem;
-  background: url("../icons/gmail.svg") no-repeat;
+.contacts__item-text--email {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-right: 1.2rem;
 }
 @media (max-width: 1200px) {
-  .contacts__item-text--email::after {
-    top: 1rem;
+  .contacts__item-text--email {
+    padding-right: 0;
   }
+}
+@media (max-width: 400px) {
+  .contacts__item-text--email {
+    font-size: clamp(1.4rem, 4.7vw, 1.6rem);
+  }
+}
+.contacts__item-text--email::after {
+  top: 50%;
+  transform: translateY(-50%);
+  right: -1.2rem;
+  background: url("../icons/gmail.svg") no-repeat;
 }
 .contacts__item-text--telegram::after {
   top: 0.3rem;

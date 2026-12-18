@@ -122,14 +122,25 @@
                 }
             }
 
-            &--email::after {
-                top: 1rem;
-                right: -1.2rem;
-                background: url('../icons/gmail.svg') no-repeat;
+            &--email {
+                min-width: 0;
+                overflow-wrap: anywhere;
+                padding-right: 1.2rem;
 
                 @include desktop {
-                    top: 1rem;
+                    padding-right: 0;
                 }
+
+                @include mobile-small {
+                    font-size: clamp(1.4rem, 4.7vw, 1.6rem);
+                }
+            }
+
+            &--email::after {
+                top: 50%;
+                transform: translateY(-50%);
+                right: -1.2rem;
+                background: url('../icons/gmail.svg') no-repeat;
             }
 
             &--telegram::after {
