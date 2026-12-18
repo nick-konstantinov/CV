@@ -17,8 +17,6 @@ let currentLang = localStorage.getItem('language') || checkBrowserLang() || 'en'
 const langBtns = document.querySelectorAll('[data-btn]');
 
 const commercialExperience = getExperienceValue('2023-12');
-const fullYears = Math.floor(commercialExperience);
-const experienceRu = `${fullYears}${Number.isInteger(commercialExperience) ? '' : ' с половиной'} ${pluralYearsRu(fullYears) === 'год' ? 'годом' : 'годами'}`;
 
 // Text for main page
 const mainPageText = {
@@ -27,30 +25,34 @@ const mainPageText = {
     ru: "Сертификаты",
   },
   'archicrm-description': {
-    en: "CRM for staffing agencies that manage employee contracts, payroll and client billing.",
-    ru: "CRM для аутстаффинга персонала, кадрового учёта и расчётов с контрагентами.",
+    en: "CRM for staffing agencies to manage employee records, contracts and client billing.",
+    ru: "CRM для управления персоналом, кадрового учёта и расчётов с контрагентами.",
   },
   'archicrm-present': {
     en: "Present",
     ru: "н. в.",
   },
   'archicrm-goal-1': {
-    en: "Automated invoice exports to 1C. Median export time was 3 seconds, and 95% of invoices were exported within 7 seconds.",
-    ru: "Автоматизировал выгрузку счетов в 1С. Медиана — 3 секунды, 95% счетов выгружались за 7 секунд или быстрее.",
+    en: "Automated invoice exports to 1C. Median export time was 3 seconds, with the 95th percentile under 7 seconds.",
+    ru: "Автоматизировал выгрузку счетов в 1С. Медианное время выгрузки — 3 секунды, P95 — менее 7 секунд.",
   },
   'archicrm-goal-2': {
     en: "Integrated 1C:ZUP to process hires and terminations in batches and track each request.",
-    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников с отслеживанием статуса каждой заявки.",
+    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников с отслеживанием статуса заявок.",
   },
   'archicrm-goal-3': {
+    en: "Built a rental module with a booking calendar, automated billing and profitability reports by property.",
+    ru: "Разработал модуль аренды с календарём бронирования, автоматическими начислениями и отчётами о доходности объектов.",
+  },
+  'archicrm-goal-4': {
     en: "Extended OCR to prefill employee forms from scanned documents, including handwritten records.",
     ru: "Доработал OCR для автозаполнения анкет сотрудников по сканам документов, включая рукописные данные.",
   },
-  'archicrm-goal-4': {
-    en: "Added bulk rate updates and safeguards against duplicate payroll entries.",
-    ru: "Реализовал массовую смену тарифов и защиту от повторных начислений в зарплатных ведомостях.",
-  },
   'archicrm-goal-5': {
+    en: "Added bulk rate updates and safeguards against duplicate payroll entries.",
+    ru: "Реализовал массовое изменение тарифов и защиту от повторных начислений в зарплатных ведомостях.",
+  },
+  'archicrm-goal-6': {
     en: "Provided daily production support and resolved 390 tickets, 96% on the day they were submitted.",
     ru: "Ежедневно поддерживал пользователей CRM. Решил 390 обращений, 96% из них — в день регистрации.",
   },
@@ -80,7 +82,7 @@ const mainPageText = {
   },
   'address__text': {
     en: 'Gomel, Belarus',
-    ru: 'г.Гомель, Беларусь',
+    ru: 'г. Гомель, Беларусь',
   },
   'hard-skill__title': {
     en: 'Hard skills',
@@ -179,8 +181,8 @@ const mainPageText = {
     ru: 'Профиль',
   },
   'profile-text': {
-    en: `Full-stack developer with over ${commercialExperience} years of professional experience and a strong front-end background. I build enterprise applications with Angular, React and TypeScript, design REST APIs with Python and Django, and integrate ERP systems to automate HR and billing workflows.`,
-    ru: `Full-stack разработчик с более чем ${experienceRu} коммерческого опыта и сильной экспертизой во фронтенде. Разрабатываю корпоративные приложения на Angular, React и TypeScript, проектирую REST API на Python и Django. Интегрирую ERP-системы и автоматизирую кадровый учёт и расчёты с клиентами.`,
+    en: `Full-stack developer with ${commercialExperience}+ years of professional experience and a focus on Angular, React and TypeScript. I build enterprise applications, design REST APIs with Python and Django, and integrate external services to automate HR and finance workflows. I also write automated tests, optimize performance and support applications in production.`,
+    ru: `Full-stack разработчик. ${formatExperienceLong(commercialExperience, 'ru')} коммерческого опыта. Специализируюсь на Angular, React и TypeScript. Разрабатываю корпоративные приложения, проектирую REST API на Python и Django, интегрирую внешние сервисы. Автоматизирую финансовые и кадровые процессы, пишу автотесты, оптимизирую производительность и сопровождаю приложения в production.`,
   },
   'detailed-title-key-achievements': {
     en: 'Key achievements',
@@ -188,27 +190,27 @@ const mainPageText = {
   },
   'key-achievements-odata': {
     en: "Built an OData integration with 1C that handled 200,000+ operations with a 99.7% success rate.",
-    ru: "Разработал интеграцию с 1С по OData. Из 200 тыс.+ операций обмена 99,7% завершились успешно.",
+    ru: "Разработал интеграцию CRM с 1С по OData. Из 200 000+ операций обмена 99,7% завершились успешно.",
   },
   'key-achievements-automation': {
-    en: "Automated invoicing and payment allocation, cutting the payment polling interval from 60 to 5 minutes.",
-    ru: "Автоматизировал выставление счетов и разнесение оплат. Сократил интервал проверки платежей с 60 до 5 минут.",
-  },
-  'key-achievements-booking': {
-    en: "Built a rental module with a booking calendar, automated billing and profitability reports by property.",
-    ru: "Разработал модуль аренды с календарём бронирования, автоматическим расчётом начислений и отчётами о доходности объектов.",
+    en: "Automated invoicing and payment allocation. The CRM now checks for payments 12 times as often, every 5 minutes instead of hourly.",
+    ru: "Автоматизировал выставление счетов и разнесение оплат. Сократил интервал проверки платежей в 12 раз — с 60 до 5 минут.",
   },
   'key-achievements-tests': {
-    en: "Wrote 600+ automated tests covering financial workflows, integrations and CRM business logic.",
-    ru: "Написал более 600 автотестов для финансовых операций, интеграций и бизнес-логики CRM.",
+    en: "Wrote 600+ automated tests for financial workflows, integrations and CRM business logic.",
+    ru: "Написал 600+ автотестов для финансовых операций, интеграций и бизнес-логики CRM.",
+  },
+  'key-achievements-platform': {
+    en: "Delivered 40+ features for a platform serving business communities and customized 9 versions to match client branding.",
+    ru: "Реализовал 40+ функций для платформы бизнес-сообществ и адаптировал 9 её версий под фирменный стиль клиентов.",
   },
   'key-achievements-optimized': {
     en: "Improved Angular module loading speed by over 20% with lazy loading.",
-    ru: "Ускорил загрузку модулей Angular более чем на 20% за счёт отложенной загрузки.",
+    ru: "Ускорил загрузку модулей Angular более чем на 20% за счёт отложенной загрузки (lazy loading).",
   },
   'key-achievements-integration': {
-    en: "Helped migrate projects to a monorepo, speeding up integration by 30–40%.",
-    ru: "Участвовал в переносе проектов в монорепозиторий, что ускорило интеграцию на 30–40%.",
+    en: "Helped migrate frontend projects to a monorepo, cutting the time needed to integrate changes by 30–40%.",
+    ru: "Участвовал в переносе фронтенд-проектов в монорепозиторий. Время интеграции изменений сократилось на 30–40%.",
   },
   'education__title': {
     en: 'Education',
@@ -299,8 +301,8 @@ const mainPageText = {
     ru: 'Опыт работы',
   },
   'exp__speciality-name-sb': {
-    en: 'ShareBook – Front-end Developer',
-    ru: 'ShareBook – Front-end разработчик',
+    en: 'ShareBook – Frontend Developer',
+    ru: 'ShareBook – Frontend-разработчик',
   },
   'exp__text-sb-description': {
     en: 'Book-sharing (bookcrossing) platform for exchanging and giving away books',
@@ -331,16 +333,16 @@ const mainPageText = {
     ru: 'Заменил сторонние normalize/adaptive-библиотеки собственными SCSS-решениями.',
   },
   'exp__speciality-name-cf': {
-    en: 'CommunityTech Group – Middle Front-end developer',
-    ru: 'CommunityTech Group – Middle Front-end разработчик',
+    en: 'CommunityTech Group – Middle Frontend Developer',
+    ru: 'CommunityTech Group – Middle Frontend-разработчик',
   },
   'exp__text-prjs-title': {
     en: 'Projects:',
     ru: 'Проекты:',
   },
   'exp__text-cf-prjs': {
-    en: 'ClubFirst, ClubFirts Ladies, ClubFirst Future, Opora, Future Leaders, AUZ, CTG, VQ, TNE team',
-    ru: 'ClubFirst, ClubFirts Ladies, ClubFirst Future, Opora, Фонд Будущих Лидеров, НАУЗ, CTG, VQ, ТНЭ team',
+    en: 'ClubFirst, ClubFirst Ladies, ClubFirst Future, Opora, Future Leaders, AUZ, CTG, VQ, TNE team',
+    ru: 'ClubFirst, ClubFirst Ladies, ClubFirst Future, Opora, Фонд Будущих Лидеров, НАУЗ, CTG, VQ, ТНЭ team',
   },
   'exp__text-description-title': {
     en: 'Description:',
@@ -359,8 +361,8 @@ const mainPageText = {
     ru: 'Команда:',
   },
   'exp__text-cf-tech-stack': {
-    en: 'Angular, TypeScript, RxJS, NgRX, Angular Material, SCSS, REST API, Swagger, Webpack, Npm, CI/CD Gitlab, Agile, Scrum, Kanban, Jira',
-    ru: 'Angular, TypeScript, RxJS, NgRX, Angular Material, SCSS, REST API, Swagger, Webpack, Npm, CI/CD Gitlab, Agile, Scrum, Kanban, Jira',
+    en: 'Angular, TypeScript, RxJS, NgRx, Angular Material, SCSS, REST API, Swagger, Webpack, npm, GitLab CI/CD, Agile, Scrum, Kanban, Jira',
+    ru: 'Angular, TypeScript, RxJS, NgRx, Angular Material, SCSS, REST API, Swagger, Webpack, npm, GitLab CI/CD, Agile, Scrum, Kanban, Jira',
   },
   'exp__text-team-title': {
     en: 'Team:',
@@ -379,32 +381,24 @@ const mainPageText = {
     ru: '14 человек',
   },
   'exp__text-cf-goal-1': {
-    en: 'Delivered 40+ features across profiles, chat, bookings and billing, and fixed 80+ bugs.',
-    ru: 'Реализовал 40+ функций, включая профили, чаты, бронирование и биллинг. Исправил 80+ ошибок.',
+    en: "Built profile, chat, booking and billing features in Angular. Fixed 80+ bugs.",
+    ru: "Разрабатывал профили, чаты, бронирование и биллинг на Angular. Исправил 80+ ошибок.",
   },
   'exp__text-cf-goal-2': {
-    en: 'Developed and configured admin panels using feature flags and role-based access for flexible functionality management.',
-    ru: 'Разрабатывал и настраивал админ-панели с использованием feature-флагов и ролевого доступа, обеспечивая гибкое управление функциональностью.',
+    en: "Built admin panels with role-based access and feature flags.",
+    ru: "Разрабатывал админ-панели с ролевым доступом и управлением функциями через feature flags.",
   },
   'exp__text-cf-goal-3': {
-    en: 'Customized nine versions of the platform to match client branding.',
-    ru: 'Адаптировал 9 версий платформы под фирменный стиль клиентов.',
+    en: "Contributed to the shared UI kit and reviewed code.",
+    ru: "Участвовал в разработке общего UI-кита и проводил ревью кода.",
   },
   'exp__text-cf-goal-4': {
-    en: 'Helped migrate the frontend to a monorepo to reduce code duplication.',
-    ru: 'Участвовал в переносе фронтенда в монорепозиторий, чтобы сократить дублирование кода.',
-  },
-  'exp__text-cf-goal-5': {
-    en: 'Actively resolved UI and performance issues.',
-    ru: 'Участвовал в code-review, проработке UI-kit и процессов разработки.',
-  },
-  'exp__text-cf-goal-6': {
-    en: 'Represented the frontend team in daily meetings, handled releases, participated in planning and task estimation, and ensured coordination with other teams.',
-    ru: 'Представлял фронтенд-команду на дейликах, выполнял релизы, участвовал в планировании, оценке задач, обеспечивал синхронизацию с другими командами.',
+    en: "Estimated tasks, coordinated work with other teams and managed frontend releases.",
+    ru: "Оценивал задачи, координировал работу с другими командами и выпускал релизы фронтенда.",
   },
   'exp__speciality-name-fl': {
-    en: 'Freelance – Front-end developer',
-    ru: 'Фриланс – Front-end разработчик',
+    en: 'Freelance – Frontend Developer',
+    ru: 'Фриланс – Frontend-разработчик',
   },
   'exp__text-fl-prjs-title': {
     en: 'Projects:',
