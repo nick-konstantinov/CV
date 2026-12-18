@@ -17,22 +17,22 @@
         width: 4rem;
         height: 4rem;
         border-radius: 50%;
-        border: var(--border);
-        background: transparent;
+        @extend %glass-control;
+        position: relative;
         cursor: pointer;
         font-size: 1.4rem;
         text-transform: uppercase;
 
-        transition: background-color 0.3s, color 0.3s;
-
-        @include hover {
-            background-color: var(--color-dark);
-            color: var(--color-white);
-        }
-
         &--active {
-            background-color: var(--color-dark);
-            color: var(--color-white);
+            color: white;
+
+            &.has-highlight::after {
+                opacity: 0.16;
+            }
+
+            &::before {
+                background: linear-gradient(145deg, rgba(48, 55, 74, 0.78), rgba(24, 27, 40, 0.88) 65%, rgba(45, 54, 75, 0.8));
+            }
         }
     }
 }

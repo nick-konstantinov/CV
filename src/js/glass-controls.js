@@ -1,0 +1,23 @@
+document.querySelectorAll('.header__cta, .lang-menu__btn, .download-menu, .download-menu__item')
+  .forEach(control => {
+    const clearHighlight = () => control.classList.remove('has-highlight');
+
+    control.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+
+      // The expanded download list extends beyond the round menu button.
+      const rect = control.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        clearHighlight();
+        return;
+      }
+
+      control.style.setProperty('--shine-x', x + 'px');
+      control.style.setProperty('--shine-y', y + 'px');
+      control.classList.add('has-highlight');
+    });
+    control.addEventListener('pointerleave', clearHighlight);
+    control.addEventListener('pointercancel', clearHighlight);
+  });

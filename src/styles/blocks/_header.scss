@@ -165,26 +165,18 @@
         letter-spacing: 0.1rem;
         line-height: 1;
         text-transform: uppercase;
-        color: var(--color-dark);
-        background-color: transparent;
-        border: 1px solid var(--color-dark);
+        @extend %glass-control;
         border-radius: 999px;
         cursor: pointer;
-
-        transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.1s;
-
-        @include hover {
-            background-color: var(--color-dark);
-            color: var(--color-white);
-            box-shadow: 0 6px 18px rgba(49, 51, 64, 0.18);
-        }
+        transition: transform 0.1s;
 
         &:active {
             transform: translateY(1px);
         }
 
         @include laptop {
-            position: static;
+            position: relative;
+            inset: auto;
             order: 3;
             margin: 1.2rem auto 0;
         }

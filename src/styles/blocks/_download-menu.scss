@@ -7,9 +7,7 @@
     width: 4rem;
     height: 4rem;
     border-radius: 50%;
-    border: var(--border);
-
-    transition: background-color 0.3s;
+    @extend %glass-control;
 
     @include mobile-small {
         right: 0.7rem;
@@ -20,18 +18,7 @@
 
         width: 1.8rem;
         height: 1.8rem;
-        fill: var(--color-black);
-
-        transition: fill 0.3s;
-
-        &--pdf, &--doc, &--ppt {
-            top: 55%;
-            left: 62%;
-            width: 2.5rem;
-            height: 2.5rem;
-
-            transition: fill 0.3s;
-        }
+        fill: currentColor;
     }
 
     &__list {
@@ -49,35 +36,30 @@
         display: block;
         width: 4rem;
         height: 4rem;
-        border: var(--border);
+        @extend %glass-control;
         border-radius: 50%;
 
         opacity: 0;
 
-        transition: background-color 0.3s, top 0.3s ease-out, opacity 0.1s;
+        pointer-events: none;
+        transition: top 0.3s ease-out, opacity 0.15s;
 
-        &:hover {
-            background: var(--color-dark);
-
-            & .download-menu__icon {
-                fill: #ffffff;
-            }
+        a {
+            display: block;
+            color: inherit;
+            height: 100%;
+            border-radius: inherit;
         }
     }
 
-    &:hover {
-        background-color: var(--color-dark);
-
-        & .download-menu__icon--dl {
-            fill: #ffffff;
-        }
-
+    &:hover, &:focus-within, &--open {
         & .download-menu__list {
             height: 18rem;
         }
 
         & .download-menu__item {
             opacity: 1;
+            pointer-events: auto;
         }
 
         & .download-menu__item--pdf {
