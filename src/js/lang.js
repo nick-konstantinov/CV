@@ -34,25 +34,25 @@ const mainPageText = {
     en: "Present",
     ru: "н. в.",
   },
-  'archicrm-goal-5': {
-    en: "Added invoice tracking for clients and a notification center and PDF contract previews for employees. Updated job selection in the React Native app.",
-    ru: "Добавил раздел счетов в кабинет контрагента, центр уведомлений и просмотр договоров в PDF в кабинет сотрудника. Доработал выбор профессии в приложении на React Native.",
-  },
-  'archicrm-goal-4': {
-    en: "Added bulk rate changes with per-employee results and safeguards against duplicate payroll entries.",
-    ru: "Реализовал массовую смену тарифов с отчётом по каждому сотруднику и защиту от повторных начислений в ведомостях.",
-  },
-  'archicrm-goal-3': {
-    en: "Built the rental module with a room booking calendar that prevents double bookings. Added deposit and utility tracking and profitability reports by property.",
-    ru: "Разработал раздел «Аренда» с календарём бронирования помещений и проверкой пересечений дат. Добавил учёт залогов и коммунальных расходов, а также отчёт о доходности объектов.",
+  'archicrm-goal-1': {
+    en: "Automated invoice exports to 1C. Median export time was 3 seconds, and 95% of invoices were exported within 7 seconds.",
+    ru: "Автоматизировал выгрузку счетов в 1С. Медиана — 3 секунды, 95% счетов выгружались за 7 секунд или быстрее.",
   },
   'archicrm-goal-2': {
-    en: "Integrated 1C:ZUP for batch hiring and termination. Added a preview before submission and tracked the status of each request in the employee contract.",
-    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников. Добавил предпросмотр перед отправкой и статусы заявок в карточке договора.",
+    en: "Integrated 1C:ZUP to process hires and terminations in batches and track each request.",
+    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников с отслеживанием статуса каждой заявки.",
   },
-  'archicrm-goal-1': {
-    en: "Integrated 1C via OData to issue invoices and import payments on a Celery schedule. Added automatic payment allocation and a dashboard for outstanding balances and overpayments.",
-    ru: "Реализовал обмен с 1С по OData. Автоматизировал выгрузку и проведение счетов, импорт и разнесение оплат по расписанию через Celery. Вывел задолженности и переплаты на дашборд.",
+  'archicrm-goal-3': {
+    en: "Extended OCR to prefill employee forms from scanned documents, including handwritten records.",
+    ru: "Доработал OCR для автозаполнения анкет сотрудников по сканам документов, включая рукописные данные.",
+  },
+  'archicrm-goal-4': {
+    en: "Added bulk rate updates and safeguards against duplicate payroll entries.",
+    ru: "Реализовал массовую смену тарифов и защиту от повторных начислений в зарплатных ведомостях.",
+  },
+  'archicrm-goal-5': {
+    en: "Provided daily production support and resolved 390 tickets, 96% on the day they were submitted.",
+    ru: "Ежедневно поддерживал пользователей CRM. Решил 390 обращений, 96% из них — в день регистрации.",
   },
   'first-name': {
     en: 'Mikita',
@@ -64,7 +64,11 @@ const mainPageText = {
   },
   'professional-title': {
     en: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
-    ru: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
+    ru: "Full-stack разработчик | Angular, React, TypeScript, Python, Django",
+  },
+  'archicrm-title': {
+    en: "ArchiCRM – Full-stack Developer (React / Python)",
+    ru: "ArchiCRM – Full-stack разработчик (React / Python)",
   },
   'contacts__title': {
     en: 'Contacts',
@@ -175,32 +179,36 @@ const mainPageText = {
     ru: 'Профиль',
   },
   'profile-text': {
-    en: `I’m a full-stack developer with over ${commercialExperience} years of professional experience and a strong background in front-end development. I build web applications with Angular, React and TypeScript and develop REST APIs and server-side logic with Python and Django. I’ve built enterprise systems, integrated third-party services and automated business processes. I work across the full development cycle, from requirements analysis and architecture design to testing, releases and production support.`,
-    ru: `Full-stack разработчик с более чем ${experienceRu} коммерческого опыта и сильной экспертизой во фронтенде. Специализируюсь на разработке веб-приложений на Angular, React и TypeScript, проектировании REST API и серверной логики на Python и Django. Имею опыт разработки корпоративных систем, интеграции внешних сервисов и автоматизации бизнес-процессов. Участвую во всём цикле разработки — от анализа требований и проектирования архитектуры до тестирования, релизов и сопровождения в production.`,
+    en: `Full-stack developer with over ${commercialExperience} years of professional experience and a strong front-end background. I build enterprise applications with Angular, React and TypeScript, design REST APIs with Python and Django, and integrate ERP systems to automate HR and billing workflows.`,
+    ru: `Full-stack разработчик с более чем ${experienceRu} коммерческого опыта и сильной экспертизой во фронтенде. Разрабатываю корпоративные приложения на Angular, React и TypeScript, проектирую REST API на Python и Django. Интегрирую ERP-системы и автоматизирую кадровый учёт и расчёты с клиентами.`,
   },
   'detailed-title-key-achievements': {
     en: 'Key achievements',
     ru: 'Ключевые достижения',
   },
-  'key-achievements-delivered': {
-    en: 'Delivered 40+ features (profiles, chats, eventsы, billing, admin panels).ds',
-    ru: 'Реализовал 40+ фич (профили, чаты, мероприятия, биллинг, админки).',
+  'key-achievements-odata': {
+    en: "Built an OData integration with 1C that handled 200,000+ operations in one month with a 99.7% success rate.",
+    ru: "Разработал интеграцию с 1С по OData. За месяц система обработала более 200 тыс. операций, из них 99,7% успешно.",
   },
-  'key-achievements-fixed': {
-    en: 'Fixed 80+ bugs, significantly improving platform stability.',
-    ru: 'Исправил 80+ багов, значительно улучшив стабильность платформы.',
+  'key-achievements-automation': {
+    en: "Automated invoicing and payment allocation, cutting the payment polling interval from 60 to 5 minutes.",
+    ru: "Автоматизировал выставление счетов и разнесение оплат. Сократил интервал проверки платежей с 60 до 5 минут.",
   },
-  'key-achievements-custom': {
-    en: 'Completed 9 customizations of web applications to match the branding of various clients.',
-    ru: 'Выполнил 9 кастомизаций веб-приложений под брендинг разных клиентов.',
+  'key-achievements-booking': {
+    en: "Built a rental module with a booking calendar, automated billing and profitability reports by property.",
+    ru: "Разработал модуль аренды с календарём бронирования, автоматическим расчётом начислений и отчётами о доходности объектов.",
+  },
+  'key-achievements-tests': {
+    en: "Wrote 600+ automated tests covering financial workflows, integrations and CRM business logic.",
+    ru: "Написал более 600 автотестов для финансовых операций, интеграций и бизнес-логики CRM.",
   },
   'key-achievements-optimized': {
-    en: 'Optimized module loading through lazy loading, achieving over a 20% performance improvement.',
-    ru: 'Оптимизировал загрузку модулей за счёт lazy-loading (ускорение более 20%).',
+    en: "Improved Angular module loading speed by over 20% with lazy loading.",
+    ru: "Ускорил загрузку модулей Angular более чем на 20% за счёт отложенной загрузки.",
   },
-  'key-achievements-contributed': {
-    en: 'Contributed to frontend migration to a monorepo — reduced code duplication and accelerated integration by 30–40%.',
-    ru: 'Участвовал в миграции фронтенда в монорепозиторий - сокращение дублирования кода и ускорение интеграции на 30-40%.',
+  'key-achievements-integration': {
+    en: "Helped migrate projects to a monorepo, speeding up integration by 30–40%.",
+    ru: "Участвовал в переносе проектов в монорепозиторий, что ускорило интеграцию на 30–40%.",
   },
   'education__title': {
     en: 'Education',
@@ -211,8 +219,8 @@ const mainPageText = {
     ru: 'Высшее образование',
   },
   'exp__speciality-name-university': {
-    en: '&#171;Organization and Management of Foundry Production&#187; &#47; &#171;Machinery and Foundry Technology&#187; &#47; Bachelor`s degree',
-    ru: '&#171;Организация и управление литейным производством&#187; &#47; &#171;Машины и технология литейного производства&#187 &#47; Инженер',
+    en: '&#171;Production Organization and Management&#187; &#47; Engineer',
+    ru: '&#171;Организация и управление производством&#187; &#47; Инженер',
   },
   'exp__institution-name-university': {
     en: 'Gomel State Technical University named after P.O. Sukhoi',
@@ -371,20 +379,20 @@ const mainPageText = {
     ru: '14 человек',
   },
   'exp__text-cf-goal-1': {
-    en: 'Designed and implemented user interfaces (profiles, chats, events, bookings, billing) with enhanced validation, error handling, and improved UX.',
-    ru: 'Проектировал и реализовывал пользовательские интерфейсы (профили, чаты, мероприятия, бронирования, биллинг) с улучшенной валидацией, обработкой ошибок и удобным UX.',
+    en: 'Delivered 40+ features across profiles, chat, bookings and billing, and fixed 80+ bugs.',
+    ru: 'Реализовал 40+ функций, включая профили, чаты, бронирование и биллинг. Исправил 80+ ошибок.',
   },
   'exp__text-cf-goal-2': {
     en: 'Developed and configured admin panels using feature flags and role-based access for flexible functionality management.',
     ru: 'Разрабатывал и настраивал админ-панели с использованием feature-флагов и ролевого доступа, обеспечивая гибкое управление функциональностью.',
   },
   'exp__text-cf-goal-3': {
-    en: 'Customized and branded web platforms for multiple clients, adapting UI/UX to corporate identity.',
-    ru: 'Выполнил 9 кастомизаций платформы под разных клиентов (UI/UX адаптация, брендирование) с адаптацией под фирменный стиль.',
+    en: 'Customized nine versions of the platform to match client branding.',
+    ru: 'Адаптировал 9 версий платформы под фирменный стиль клиентов.',
   },
   'exp__text-cf-goal-4': {
-    en: 'Contributed to frontend architecture migration and project integration into a monorepo, improving scalability and maintainability.',
-    ru: 'Участвовал в интеграции проектов в монорепозиторий: упрощение разработки, ускорение релизов (30–40%).',
+    en: 'Helped migrate the frontend to a monorepo to reduce code duplication.',
+    ru: 'Участвовал в переносе фронтенда в монорепозиторий, чтобы сократить дублирование кода.',
   },
   'exp__text-cf-goal-5': {
     en: 'Actively resolved UI and performance issues.',

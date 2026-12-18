@@ -28,10 +28,9 @@ CURRENT JOB:
   ArchiCRM — Full-stack Developer (React / Python), July 2026 to present.
   CRM for staffing agencies. React, TypeScript, Zustand, TanStack Query,
   Ant Design, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.
-  - Automated invoice export and posting to 1C (1С) via OData, scheduled
-    payment imports with Celery, automatic allocation and balance reporting.
-  - Integrated 1C:ZUP (1С:ЗУП) for batch hiring and termination with previews
-    and status tracking.
+  - Automated invoicing and payment allocation in 1C, HR paperwork, and data entry from scanned documents into employee forms.
+    The integration uses OData, scheduled Celery imports, balance reporting,
+    batch hiring and termination with previews and status tracking.
   - Built a rental module with a room booking calendar preventing overlapping
     reservations, deposit and utility tracking and property profitability reports.
   - Implemented bulk rate changes and duplicate payroll safeguards.
