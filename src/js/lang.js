@@ -27,36 +27,36 @@ const mainPageText = {
     ru: "Сертификаты",
   },
   'archicrm-description': {
-    en: "CRM for staffing agencies to manage employee records, contracts and client billing.",
-    ru: "CRM для управления персоналом, кадрового учёта и расчётов с контрагентами.",
+    en: "CRM for staffing agencies that manage employee records, contracts and client billing.",
+    ru: "CRM для аутстаффинговых компаний. В системе ведут кадровый учёт, оформляют договоры и выставляют счета клиентам.",
   },
   'archicrm-present': {
     en: "Present",
     ru: "н. в.",
   },
   'archicrm-goal-1': {
-    en: "Automated invoice exports to 1C. Median export time was 3 seconds, with the 95th percentile under 7 seconds.",
-    ru: "Автоматизировал выгрузку счетов в 1С. Медианное время выгрузки — 3 секунды, P95 — менее 7 секунд.",
+    en: "Automated invoice exports to 1C accounting software. Median export time was 3 seconds, and 95% of invoices were exported in under 7 seconds.",
+    ru: "Автоматизировал выгрузку счетов в 1С. Медианное время выгрузки — 3 секунды, для 95% счетов — менее 7 секунд.",
   },
   'archicrm-goal-2': {
-    en: "Integrated 1C:ZUP to process hires and terminations in batches and track each request.",
-    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников с отслеживанием статуса заявок.",
+    en: "Integrated the CRM with 1C:ZUP, an HR and payroll system, so HR teams can process hires and terminations in batches and track each request.",
+    ru: "Интегрировал CRM с 1С:ЗУП. Теперь отдел кадров может оформлять приём и увольнение сотрудников пакетно и отслеживать каждую заявку.",
   },
   'archicrm-goal-3': {
-    en: "Built a rental module with a booking calendar, automated billing and profitability reports by property.",
-    ru: "Разработал модуль аренды с календарём бронирования, автоматическими начислениями и отчётами о доходности объектов.",
+    en: "Built a rental management module with a booking calendar, automated billing and profitability reports for each property.",
+    ru: "Разработал модуль аренды с календарём бронирования помещений, автоматическими начислениями и отчётами о доходности объектов.",
   },
   'archicrm-goal-4': {
-    en: "Extended OCR to prefill employee forms from scanned documents, including handwritten records.",
-    ru: "Доработал OCR для автозаполнения анкет сотрудников по сканам документов, включая рукописные данные.",
+    en: "Extended the OCR pipeline to populate employee forms from scanned documents, including handwritten entries.",
+    ru: "Доработал OCR для автозаполнения анкет сотрудников по сканам документов, в том числе по рукописным записям.",
   },
   'archicrm-goal-5': {
-    en: "Added bulk rate updates and safeguards against duplicate payroll entries.",
+    en: "Added bulk rate updates and checks to prevent duplicate payroll entries.",
     ru: "Реализовал массовое изменение тарифов и защиту от повторных начислений в зарплатных ведомостях.",
   },
   'archicrm-goal-6': {
-    en: "Provided daily production support and resolved 390 tickets, 96% on the day they were submitted.",
-    ru: "Ежедневно поддерживал пользователей CRM. Закрыл 390 обращений, 96% из них — в день регистрации.",
+    en: "Provided daily support for CRM users. Resolved 390 tickets, 96% of them on the day they were submitted.",
+    ru: "Ежедневно помогал пользователям CRM. Закрыл 390 обращений, 96% из них — в день регистрации.",
   },
   'first-name': {
     en: 'Mikita',
@@ -159,12 +159,12 @@ const mainPageText = {
     ru: 'Родной',
   },
   'work-examples__title': {
-    en: 'Work examples',
-    ru: 'Примеры работ',
+    en: "Portfolio",
+    ru: "Примеры работ",
   },
   'work-examples__subtitle-layout': {
-    en: 'Layout',
-    ru: 'Вёрстка',
+    en: "Websites",
+    ru: "Вёрстка",
   },
   'work-examples__subtitle-js': {
     en: 'Web-apps | JS',
@@ -183,35 +183,35 @@ const mainPageText = {
     ru: 'Профиль',
   },
   'profile-text': {
-    en: `Full-stack developer with ${commercialExperience}+ years of professional experience and a focus on Angular, React and TypeScript. I build enterprise applications, design REST APIs with Python and Django, and integrate external services to automate HR and finance workflows. I also write automated tests, optimize performance and support applications in production.`,
-    ru: `Full-stack разработчик. ${experience.formatExperienceLong(commercialExperience, 'ru')} коммерческого опыта. Специализируюсь на Angular, React и TypeScript. Разрабатываю корпоративные приложения, проектирую REST API на Python и Django, интегрирую внешние сервисы. Автоматизирую финансовые и кадровые процессы, пишу автотесты, оптимизирую производительность и сопровождаю приложения в production.`,
+    en: `Full-stack developer with ${commercialExperience}+ years of professional experience, specializing in Angular, React and TypeScript. I design REST APIs with Python and Django and integrate enterprise applications with ERP systems to automate HR and billing workflows. I write automated tests, optimize performance and support applications in production.`,
+    ru: `Full-stack разработчик, ${experience.formatExperienceLong(commercialExperience, 'ru')} коммерческого опыта. Специализируюсь на Angular, React и TypeScript. Проектирую REST API на Python и Django, интегрирую корпоративные приложения с ERP-системами. Автоматизирую кадровый учёт и расчёты с клиентами. Пишу автотесты, оптимизирую производительность и поддерживаю приложения в продакшене.`,
   },
   'detailed-title-key-achievements': {
     en: 'Key achievements',
     ru: 'Ключевые достижения',
   },
   'key-achievements-odata': {
-    en: "Built an OData integration with 1C that handled 200,000+ operations with a 99.7% success rate.",
-    ru: "Разработал интеграцию CRM с 1С по OData. Из 200 000+ операций обмена 99,7% завершились успешно.",
+    en: "Integrated the CRM with 1C accounting software via OData. The integration handled 200,000+ operations with a 99.7% success rate.",
+    ru: "Интегрировал CRM с 1С по OData. Система обработала 200 тыс.+ операций обмена, из них 99,7% успешно.",
   },
   'key-achievements-automation': {
     en: "Automated invoicing and payment allocation. The CRM now checks for payments 12 times as often, every 5 minutes instead of hourly.",
     ru: "Автоматизировал выставление счетов и разнесение оплат. Сократил интервал проверки платежей в 12 раз — с 60 до 5 минут.",
   },
   'key-achievements-tests': {
-    en: "Wrote 600+ automated tests for financial workflows, integrations and CRM business logic.",
-    ru: "Написал 600+ автотестов для финансовых операций, интеграций и бизнес-логики CRM.",
+    en: "Wrote 600+ automated tests covering financial transactions, external integrations and CRM business rules.",
+    ru: "Написал 600+ автотестов для проверки финансовых операций, внешних интеграций и бизнес-правил CRM.",
   },
   'key-achievements-platform': {
-    en: "Delivered 40+ features for a platform serving business communities and customized 9 versions to match client branding.",
-    ru: "Реализовал 40+ функций для платформы бизнес-сообществ и адаптировал 9 её версий под фирменный стиль клиентов.",
+    en: "Delivered 40+ features for a business community platform and customized 9 versions to match each client’s branding.",
+    ru: "Реализовал 40+ функций на платформе для бизнес-сообществ. Адаптировал 9 версий платформы под фирменный стиль клиентов.",
   },
   'key-achievements-optimized': {
-    en: "Improved Angular module loading speed by over 20% with lazy loading.",
+    en: "Made Angular modules load over 20% faster with lazy loading.",
     ru: "Ускорил загрузку модулей Angular более чем на 20% за счёт отложенной загрузки (lazy loading).",
   },
   'key-achievements-integration': {
-    en: "Helped migrate frontend projects to a monorepo, cutting the time needed to integrate changes by 30–40%.",
+    en: "Helped move frontend projects into a monorepo, reducing the time needed to integrate changes by 30–40%.",
     ru: "Участвовал в переносе фронтенд-проектов в монорепозиторий. Время интеграции изменений сократилось на 30–40%.",
   },
   'education__title': {
@@ -231,8 +231,8 @@ const mainPageText = {
     ru: 'Гомельский государственный технический университет имени П. О. Сухого',
   },
   'exp__subtitle-additional': {
-    en: 'Additional education',
-    ru: 'Дополнительное образование',
+    en: "Professional development",
+    ru: "Дополнительное образование",
   },
   'exp__date-from-react': {
     en: 'April 2026',
@@ -283,16 +283,16 @@ const mainPageText = {
     ru: 'Январь 2022',
   },
   'exp__speciality-name-itc': {
-    en: 'Training course &#171;Basic knowledge of programming and algorithm knowledge using C language and JS&#187;',
-    ru: 'Обучающие курсы &#171;Базовые знания программирования и алгоритмов с использованием языков C и JS&#187;',
+    en: "Programming and Algorithms in C and JavaScript",
+    ru: "Основы программирования и алгоритмов на C и JavaScript",
   },
   'exp__institution-name-itc': {
     en: '«IT Class» | Gomel',
     ru: '«IT Class» | Гомель',
   },
   'exp__speciality-name-upk': {
-    en: 'Training for the profession of &#171;Computer Operator&#187;',
-    ru: 'Обучение профессии &#171;Оператор ЭВМ&#187;',
+    en: "Computer Operator training",
+    ru: "Обучение по профессии «Оператор ЭВМ»",
   },
   'exp__institution-name-upk': {
     en: 'Educational Institution &#171;Inter-School UPK №1&#187; | Gomel',
@@ -307,8 +307,8 @@ const mainPageText = {
     ru: 'ShareBook – Frontend-разработчик',
   },
   'exp__text-sb-description': {
-    en: 'Book-sharing (bookcrossing) platform for exchanging and giving away books',
-    ru: 'Платформа для обмена книгами (буккроссинг): обмен и безвозмездная отдача книг',
+    en: "A platform for exchanging and giving away books",
+    ru: "Платформа, где можно обменяться книгами или отдать их бесплатно",
   },
   'exp__text-sb-tech-stack': {
     en: 'Next.js, React, TypeScript, Redux Toolkit, RTK Query, SCSS Modules, next-intl, MSW, Zod, SVGR, Feature-Sliced Design',
@@ -319,24 +319,24 @@ const mainPageText = {
     ru: '6 человек',
   },
   'exp__text-sb-goal-1': {
-    en: 'Migrated profile pages to Next.js Server Components integrated with the real backend.',
-    ru: 'Перенёс страницы профиля на Next.js Server Components с интеграцией реального бэкенда.',
+    en: "Migrated profile pages to Next.js Server Components and connected them to the API.",
+    ru: "Перенёс страницы профиля на серверные компоненты Next.js и подключил их к API.",
   },
   'exp__text-sb-goal-2': {
-    en: 'Built reusable widgets (book feed with grid and loading/error/empty states, profile header) following Feature-Sliced Design.',
-    ru: 'Разработал переиспользуемые виджеты (лента книг с грид-вёрсткой и состояниями загрузки/ошибки/пустоты, шапка профиля) по методологии Feature-Sliced Design.',
+    en: "Built reusable profile and book feed components with loading, error and empty states.",
+    ru: "Создал переиспользуемые компоненты профиля и ленты книг. Предусмотрел состояния загрузки, ошибки и пустой выдачи.",
   },
   'exp__text-sb-goal-3': {
-    en: 'Implemented data fetching with RTK Query and MSW mocks, and extracted shared utilities.',
-    ru: 'Реализовал загрузку данных через RTK Query и моки MSW, вынес общие утилиты.',
+    en: "Used RTK Query to fetch data and MSW to simulate API responses.",
+    ru: "Настроил загрузку данных через RTK Query и имитацию ответов API с помощью MSW.",
   },
   'exp__text-sb-goal-4': {
-    en: 'Replaced third-party normalize/adaptive libraries with custom SCSS solutions.',
-    ru: 'Заменил сторонние normalize/adaptive-библиотеки собственными SCSS-решениями.',
+    en: "Replaced third-party CSS resets and responsive layout libraries with custom SCSS styles.",
+    ru: "Заменил сторонние библиотеки нормализации стилей и адаптивной вёрстки собственными стилями на SCSS.",
   },
   'exp__speciality-name-cf': {
-    en: 'CommunityTech Group – Middle Frontend Developer',
-    ru: 'CommunityTech Group – Middle Frontend-разработчик',
+    en: "CommunityTech Group – Mid-level Frontend Developer",
+    ru: "CommunityTech Group – Middle Frontend-разработчик",
   },
   'exp__text-prjs-title': {
     en: 'Projects:',
@@ -383,20 +383,20 @@ const mainPageText = {
     ru: '14 человек',
   },
   'exp__text-cf-goal-1': {
-    en: "Built profile, chat, booking and billing features in Angular. Fixed 80+ bugs.",
-    ru: "Разрабатывал профили, чаты, бронирование и биллинг на Angular. Исправил 80+ ошибок.",
+    en: "Built user profiles, chat, booking and billing features in Angular. Fixed 80+ bugs.",
+    ru: "Разрабатывал на Angular профили пользователей, чаты, бронирование и биллинг. Исправил 80+ ошибок.",
   },
   'exp__text-cf-goal-2': {
     en: "Built admin panels with role-based access and feature flags.",
-    ru: "Разрабатывал админ-панели с ролевым доступом и управлением функциями через feature flags.",
+    ru: "Разрабатывал панели администрирования с ролевым доступом и флагами функций (feature flags).",
   },
   'exp__text-cf-goal-3': {
-    en: "Contributed to the shared UI kit and reviewed code.",
-    ru: "Участвовал в разработке общего UI-кита и проводил ревью кода.",
+    en: "Contributed to a shared UI component library and reviewed code.",
+    ru: "Участвовал в разработке общей библиотеки UI-компонентов и проводил ревью кода.",
   },
   'exp__text-cf-goal-4': {
-    en: "Estimated tasks, coordinated work with other teams and managed frontend releases.",
-    ru: "Оценивал задачи, координировал работу с другими командами и выпускал релизы фронтенда.",
+    en: "Estimated development tasks, coordinated work across teams and managed frontend releases.",
+    ru: "Оценивал трудоёмкость задач, координировал работу с другими командами и выпускал обновления фронтенда.",
   },
   'exp__speciality-name-fl': {
     en: 'Freelance – Frontend Developer',
@@ -411,16 +411,16 @@ const mainPageText = {
     ru: 'Описание:',
   },
   'exp__text-fl-description': {
-    en: 'Website for a company specializing in CCTV installation',
-    ru: 'Сайт для компании по установке систем видеонаблюдения',
+    en: "Website for a CCTV installation company",
+    ru: "Сайт компании по установке систем видеонаблюдения",
   },
   'exp__text-fl-tech-stack-title': {
     en: 'Tech stack:',
     ru: 'Технологический стек:',
   },
   'exp__text-fl-goal-1': {
-    en: 'Implemented responsive layouts and interactive elements (burger menus, pop-ups, forms with validation).',
-    ru: 'Реализовал адаптивную вёрстку и интерактивные элементы (бургер-меню, поп-апы, формы с валидацией).',
+    en: "Built responsive pages, mobile navigation, modal windows and form validation.",
+    ru: "Сверстал адаптивные страницы, реализовал мобильное меню, модальные окна и проверку данных в формах.",
   },
   'exp__institution-name-llc-prom': {
     en: 'LLC &#171;Prompodgotovka&#187; | Gomel',
@@ -455,8 +455,8 @@ const mainPageText = {
     ru: 'Руководитель проектов',
   },
   'references-name-company-cf-2': {
-    en: 'Resource owner',
-    ru: 'Владелец ресурса',
+    en: "Website Owner",
+    ru: "Владелец сайта",
   },
   'references-name-prozorov': {
     en: 'Andrey Prozorov',
@@ -471,52 +471,52 @@ const mainPageText = {
     ru: 'Как я работаю',
   },
   'how-i-work__approach-title': {
-    en: 'Approach to tasks',
-    ru: 'Подход к задачам',
+    en: "Development process",
+    ru: "Подход к разработке",
   },
   'how-i-work__approach-1': {
-    en: 'Decompose large tasks into small ones with explicit acceptance criteria; validate assumptions as early as possible.',
-    ru: 'Большие задачи декомпозирую на маленькие с явными acceptance-критериями; гипотезы проверяю как можно раньше.',
+    en: "I break large tasks into smaller steps, define acceptance criteria and test assumptions early.",
+    ru: "Разбиваю крупные задачи на этапы, определяю критерии приёмки и заранее проверяю ключевые гипотезы.",
   },
   'how-i-work__approach-2': {
-    en: 'Read existing code and look for established patterns in the repo before introducing new abstractions.',
-    ru: 'Сначала читаю существующий код и ищу принятые в репо паттерны, и только потом ввожу новые абстракции.',
+    en: "I look for existing solutions in the codebase before introducing new abstractions.",
+    ru: "Изучаю код и принятые в проекте подходы, прежде чем вводить новые абстракции.",
   },
   'how-i-work__approach-3': {
-    en: 'Small commits with clear messages; large changes split into a chain of focused PRs.',
-    ru: 'Делаю маленькие коммиты с понятными сообщениями; крупные изменения дроблю на цепочку сфокусированных PR.',
+    en: "I keep commits small and split large changes into focused pull requests.",
+    ru: "Делаю небольшие коммиты с понятными описаниями. Крупные изменения разделяю на несколько запросов на ревью.",
   },
   'how-i-work__approach-4': {
-    en: 'For tricky cases — sketch the data flow / sequence diagram first (Figma / Excalidraw), then code.',
-    ru: 'В сложных кейсах сперва рисую data flow или sequence-диаграмму (Figma / Excalidraw), а потом сажусь за код.',
+    en: "For complex workflows, I map out data flows or draw sequence diagrams in Figma or Excalidraw before coding.",
+    ru: "Сложные сценарии сначала разбираю на схемах потоков данных или диаграммах последовательности в Figma и Excalidraw.",
   },
   'how-i-work__approach-5': {
-    en: 'Code review focused on correctness and business logic, not just style.',
-    ru: 'На код-ревью смотрю на корректность и бизнес-логику, а не только на стилистику.',
+    en: "In code reviews, I check that the implementation is correct and follows the business rules.",
+    ru: "На ревью проверяю корректность реализации и соответствие бизнес-правилам.",
   },
   'how-i-work__ai-title': {
-    en: 'AI in everyday work',
-    ru: 'AI в повседневной работе',
+    en: "How I use AI",
+    ru: "Как я использую ИИ",
   },
   'how-i-work__ai-1': {
-    en: '<span class="how-i-work__tag">tools</span> Claude Code, Codex, Cursor, ChatGPT — depending on the task: refactors and routine in IDE, research / debugging in chat.',
-    ru: '<span class="how-i-work__tag">инструменты</span> Claude Code, Codex, Cursor, ChatGPT — в зависимости от задачи: рефакторинг и рутина в IDE, исследование и дебаг в чате.',
+    en: "<span class=\"how-i-work__tag\">Tools</span> I use Claude Code, Codex, Cursor and ChatGPT for refactoring, research and debugging.",
+    ru: "<span class=\"how-i-work__tag\">Инструменты</span> Использую Claude Code, Codex, Cursor и ChatGPT для рефакторинга, поиска информации и отладки.",
   },
   'how-i-work__ai-2': {
-    en: '<span class="how-i-work__tag">how</span> Treat AI as a drafting partner: boilerplate, types, tests, exploring unfamiliar APIs, parsing stack traces.',
-    ru: '<span class="how-i-work__tag">как</span> Использую AI как соавтора черновика: бойлерплейт, типы, тесты, разбор незнакомого API, парсинг стектрейсов.',
+    en: "<span class=\"how-i-work__tag\">Tasks</span> I draft boilerplate code, types and tests, explore unfamiliar APIs and analyze stack traces.",
+    ru: "<span class=\"how-i-work__tag\">Задачи</span> С помощью ИИ пишу типовой код, описываю типы и тесты, изучаю новые API и разбираю сообщения об ошибках.",
   },
   'how-i-work__ai-3': {
-    en: '<span class="how-i-work__tag">limits</span> Never delegate understanding — final decision and review are mine, AI output is verified by types and tests.',
-    ru: '<span class="how-i-work__tag">границы</span> Не делегирую AI понимание задачи: финальное решение и ревью — за мной, вывод AI верифицирую типами и тестами.',
+    en: "<span class=\"how-i-work__tag\">Review</span> I review generated code, run type checks and tests, and make the final implementation decisions.",
+    ru: "<span class=\"how-i-work__tag\">Проверка</span> Проверяю предложенный код, запускаю проверку типов и тесты. Решение о том, что войдёт в проект, принимаю сам.",
   },
   'how-i-work__ai-4': {
-    en: '<span class="how-i-work__tag">prompts</span> Iterative prompting with explicit input, output and constraints; small step, check, refine.',
-    ru: '<span class="how-i-work__tag">промпты</span> Промптинг итеративный: явные вход, выход и ограничения; маленький шаг — проверка — уточнение.',
+    en: "<span class=\"how-i-work__tag\">Prompts</span> I specify the inputs, expected output and constraints, then check each step before moving on.",
+    ru: "<span class=\"how-i-work__tag\">Запросы</span> Описываю входные данные, ожидаемый результат и ограничения. Проверяю каждый шаг и уточняю задачу.",
   },
   'how-i-work__ai-5': {
-    en: '<span class="how-i-work__tag">legacy</span> On legacy code AI helps to quickly map the architecture and produce the first diff for review.',
-    ru: '<span class="how-i-work__tag">легаси</span> На легаси AI помогает быстро картографировать архитектуру и собрать первый diff под ревью.',
+    en: "<span class=\"how-i-work__tag\">Legacy code</span> I use AI to trace dependencies in unfamiliar code and draft changes for review.",
+    ru: "<span class=\"how-i-work__tag\">Поддержка</span> В старых проектах с помощью ИИ разбираюсь в связях между модулями и готовлю первый вариант изменений.",
   },
   'contact-form__cta': {
     en: 'Write to me',
