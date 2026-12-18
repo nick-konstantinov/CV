@@ -83,6 +83,8 @@ CERTIFICATE:
   Verification: https://app.rs.school/certificate/mt5f3u7g
 
 EDUCATION:
+  - React Course, RS School 2026 Q2 (April to July 2026), completed with the certificate above.
+    https://wearecommunity.io/events/rs-react-2026q2
   - Gomel State Technical University named after P.O. Sukhoi (2008-2013),
     Bachelor's: Organization and Management of Foundry Production.
   - «UpSkill Me» (RS School) JS / Front-End online course (12.2022 — 08.2023).

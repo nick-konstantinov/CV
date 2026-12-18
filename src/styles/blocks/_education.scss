@@ -34,10 +34,13 @@
   .exp__item {
     &::before {
       left: -0.3rem;
+      top: 0.65em;
+      transform: translateY(-50%) rotate(45deg);
     }
 
     &:last-child::after {
       left: 0.1rem;
+      top: calc(0.65em + 6px);
     }
   }
 

@@ -222,6 +222,14 @@ const mainPageText = {
     en: 'Additional education',
     ru: 'Дополнительное образование',
   },
+  'exp__date-from-react': {
+    en: 'April 2026',
+    ru: 'Апрель 2026',
+  },
+  'exp__date-to-react': {
+    en: 'July 2026',
+    ru: 'Июль 2026',
+  },
   'exp__date-from-upskill': {
     en: 'December, 2022',
     ru: 'Декабрь, 2022',
