@@ -23,7 +23,7 @@ function validateContact(payload) {
   if (name.length < 2 || name.length > 200) {
     return { ok: false, error: 'name-invalid', field: 'name' };
   }
-  if (!PHONE_RE.test(phone)) {
+  if (phone && !PHONE_RE.test(phone)) {
     return { ok: false, error: 'phone-invalid', field: 'phone' };
   }
   if (!EMAIL_RE.test(email) || email.length > 320) {

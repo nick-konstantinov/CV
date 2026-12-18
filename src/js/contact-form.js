@@ -51,6 +51,7 @@
   const validators = {
     name: (v) => v.trim().length >= 2 || 'too-short',
     phone: (v) => {
+      if (!v.trim()) return true;
       const clean = v.replace(/[\s()\-]/g, '');
       if (clean.length < 5) return 'too-short';
       if (!/^\+?\d+$/.test(clean)) return 'invalid';

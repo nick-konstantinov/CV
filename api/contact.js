@@ -45,7 +45,7 @@ function ownerHtml({ name, phone, email, message }) {
       <table style="width:100%; border-collapse: collapse; margin-bottom: 16px;">
         <tr><td style="padding: 6px 0; font-weight:700; width: 110px;">Name</td><td style="padding: 6px 0;">${escapeHtml(name)}</td></tr>
         <tr><td style="padding: 6px 0; font-weight:700;">Email</td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}" style="color:#313340;">${escapeHtml(email)}</a></td></tr>
-        <tr><td style="padding: 6px 0; font-weight:700;">Phone</td><td style="padding: 6px 0;">${escapeHtml(phone)}</td></tr>
+        ${phone ? `<tr><td style="padding: 6px 0; font-weight:700;">Phone</td><td style="padding: 6px 0;">${escapeHtml(phone)}</td></tr>` : ''}
       </table>
       <div style="padding: 16px; background: #f1f1f1; border-radius: 8px; line-height: 1.5;">
         ${safeMessage}
@@ -63,7 +63,7 @@ function ownerText({ name, phone, email, message }) {
     '',
     `Name:  ${name}`,
     `Email: ${email}`,
-    `Phone: ${phone}`,
+    ...(phone ? [`Phone: ${phone}`] : []),
     '',
     'Message:',
     message,
