@@ -1,3 +1,4 @@
+@charset "UTF-8";
 *,
 *::before,
 *::after {
@@ -170,12 +171,12 @@ svg * {
   font-style: italic;
   font-display: swap;
 }
-.ai-chat__launcher, .ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
+.ai-chat__launcher, .skills__toggle, .ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
   isolation: isolate;
   border: 0;
   background: transparent;
 }
-.ai-chat__launcher::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
+.ai-chat__launcher::before, .skills__toggle::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -188,7 +189,7 @@ svg * {
   box-shadow: inset 1px 1.5px 1px rgba(255, 255, 255, 0.95), inset -1px -1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(76, 94, 139, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ai-chat__launcher::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
+  .ai-chat__launcher::before, .skills__toggle::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
     background-color: rgba(255, 255, 255, 0.8);
   }
 }
@@ -870,8 +871,6 @@ p {
 }
 
 .skills {
-  --skill-from: rgba(255,255,255,.25);
-  --skill-to: rgba(255,255,255,.08);
   padding-bottom: 2rem;
 }
 .skills__group {
@@ -896,39 +895,34 @@ p {
   align-items: center;
   list-style: none;
   vertical-align: middle;
-  margin-right: 0.3rem;
+  margin-right: 0.7rem;
   font-size: 1.4rem;
   border-radius: 24px;
   transition: padding-inline 0.3s ease;
 }
 .skills__item::after {
-  content: ",";
+  content: "·";
+  color: #616575;
   position: absolute;
   bottom: 0;
-  right: -0.4rem;
+  right: -0.75rem;
   z-index: 1;
 }
 .skills__item:last-child::after {
   content: "";
 }
-.skills__item-bg {
+.skills__item::before {
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   opacity: 0;
-  background: linear-gradient(135deg, var(--skill-from), var(--skill-to));
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--skill-color) 45%, transparent), color-mix(in srgb, var(--skill-color) 20%, transparent));
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 20px 40px rgba(0, 0, 0, 0.25);
   transition: opacity 0.25s ease;
   pointer-events: none;
-}
-.skills__item-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), transparent 60%);
 }
 .skills__item-label {
   position: relative;
@@ -952,25 +946,89 @@ p {
   z-index: 1;
   max-width: 0;
   overflow: hidden;
-  color: var(--color-gray);
+  opacity: 0;
+  transition: max-width 0.3s ease, margin-left 0.25s ease, opacity 0.25s ease;
+  color: #565b69;
   font-size: 1.2rem;
   white-space: nowrap;
-  opacity: 0;
   pointer-events: none;
-  transition: max-width 0.3s ease, margin-left 0.25s ease, opacity 0.25s ease;
 }
-.skills__item--active {
+.skills__more {
+  margin-top: 1.4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .skills__more::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(4px);
+      transition: grid-template-rows 360ms ease, content-visibility 360ms allow-discrete, opacity 220ms ease, transform 250ms ease, filter 250ms ease;
+    }
+    .skills__more[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .skills__more .skills__extra {
+      min-height: 0;
+      overflow: clip;
+    }
+  }
+}
+.skills__toggle {
+  box-shadow: 0 2px 6px rgba(24, 31, 57, 0.14);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  list-style: none;
+}
+.skills__toggle:hover {
+  background-color: rgba(49, 51, 64, 0.06);
+}
+.skills__toggle::-webkit-details-marker {
+  display: none;
+}
+.skills__toggle::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skills__toggle::after {
+    transition: transform 220ms ease-in-out;
+  }
+}
+.skills__more[open] .skills__toggle::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.skills__item:is(.skills__item--active, :focus-visible) {
   padding-inline: 1.2rem;
 }
-.skills__item--active .skills__item-bg {
+.skills__item:is(.skills__item--active, :focus-visible)::before {
   opacity: 1;
 }
-.skills__item--active .skills__item-icon {
+.skills__item:is(.skills__item--active, :focus-visible) .skills__item-icon {
   width: 1.6rem;
   margin-right: 0.4rem;
   opacity: 1;
 }
-.skills__item--active .skills__item-years {
+.skills__item:is(.skills__item--active, :focus-visible) .skills__item-years {
   max-width: 8rem;
   margin-left: 0.4rem;
   opacity: 1;

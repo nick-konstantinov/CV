@@ -44,7 +44,8 @@
 
 ```bash
 npm install            # ставит sass, express, dotenv
-npm run build:css      # компилирует styles.scss → styles.css
+npm run build          # генерирует HTML навыков и компилирует стили
+npm run build:skills   # обновляет раздел в src/index.html по данным scripts/build-skills.js
 # открыть src/index.html в браузере (file:// тоже работает)
 ```
 

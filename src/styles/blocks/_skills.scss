@@ -1,8 +1,6 @@
 @use '../index' as *;
 
 .skills {
-  --skill-from: rgba(255,255,255,.25);
-  --skill-to: rgba(255,255,255,.08);
   padding-bottom: 2rem;
 
   &__group {
@@ -32,17 +30,18 @@
     align-items: center;
     list-style: none;
     vertical-align: middle;
-    margin-right: 0.3rem;
+    margin-right: 0.7rem;
     font-size: 1.4rem;
     border-radius: 24px;
 
     transition: padding-inline 0.3s ease;
 
     &::after {
-      content: ",";
+      content: "·";
+      color: #616575;
       position: absolute;
       bottom: 0;
-      right: -0.4rem;
+      right: -0.75rem;
       z-index: 1;
     }
 
@@ -51,12 +50,16 @@
     }
   }
 
-  &__item-bg {
+  &__item::before {
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     opacity: 0;
-    background: linear-gradient(135deg, var(--skill-from), var(--skill-to));
+    background:
+      radial-gradient(circle at top left, rgba(255,255,255,0.5), transparent 60%),
+      linear-gradient(135deg, color-mix(in srgb, var(--skill-color) 45%, transparent),
+        color-mix(in srgb, var(--skill-color) 20%, transparent));
     backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.4);
 
@@ -67,18 +70,6 @@
     transition: opacity 0.25s ease;
 
     pointer-events: none;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        circle at top left,
-        rgba(255,255,255,0.5),
-        transparent 60%
-      );
-    }
   }
 
   &__item-label {
@@ -105,31 +96,105 @@
     z-index: 1;
     max-width: 0;
     overflow: hidden;
-    color: var(--color-gray);
+    opacity: 0;
+    transition: max-width 0.3s ease, margin-left 0.25s ease, opacity 0.25s ease;
+    color: #565b69;
     font-size: 1.2rem;
     white-space: nowrap;
-    opacity: 0;
     pointer-events: none;
-    transition: max-width 0.3s ease, margin-left 0.25s ease, opacity 0.25s ease;
   }
 
-  &__item--active {
+  &__more {
+    margin-top: 1.4rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+        &::details-content {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transform: translateY(6px);
+          filter: blur(4px);
+          transition: grid-template-rows 360ms ease, content-visibility 360ms allow-discrete,
+            opacity 220ms ease, transform 250ms ease, filter 250ms ease;
+        }
+
+        &[open]::details-content {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+
+        .skills__extra {
+          min-height: 0;
+          overflow: clip;
+        }
+      }
+    }
+  }
+
+  &__toggle {
+    @extend %glass;
+    box-shadow: 0 2px 6px rgba(24, 31, 57, 0.14);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: fit-content;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    list-style: none;
+
+    &:hover {
+      background-color: rgba(49, 51, 64, 0.06);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__toggle::after {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: translateY(-2px) rotate(45deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 220ms ease-in-out;
+    }
+  }
+
+  &__more[open] &__toggle::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  &__item:is(&__item--active, :focus-visible) {
     padding-inline: 1.2rem;
-  }
 
-  &__item--active &__item-bg {
-    opacity: 1;
-  }
+    &::before {
+      opacity: 1;
+    }
 
-  &__item--active &__item-icon {
-    width: 1.6rem;
-    margin-right: 0.4rem;
-    opacity: 1;
-  }
+    .skills__item-icon {
+      width: 1.6rem;
+      margin-right: 0.4rem;
+      opacity: 1;
+    }
 
-  &__item--active &__item-years {
-    max-width: 8rem;
-    margin-left: 0.4rem;
-    opacity: 1;
+    .skills__item-years {
+      max-width: 8rem;
+      margin-left: 0.4rem;
+      opacity: 1;
+    }
   }
 }

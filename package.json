@@ -6,7 +6,8 @@
   "scripts": {
     "build:css": "sass --no-source-map src/styles/styles.scss src/styles/styles.css",
     "watch:css": "sass --watch src/styles/styles.scss src/styles/styles.css",
-    "build": "npm run build:css",
+    "build:skills": "node scripts/build-skills.js",
+    "build": "npm run build:skills && npm run build:css",
     "start": "node local-server.js",
     "dev:local": "node local-server.js"
   },

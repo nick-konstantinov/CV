@@ -23,6 +23,8 @@ function formatExperienceLong(value, lang) {
   return lang === 'ru' ? `${value}+ ${pluralYearsRu(value)}` : `${value}+ years`;
 }
 
+if (typeof module !== 'undefined') module.exports = { formatExperienceShort };
+
 // Short form for skill chips: "2.5+ yr" / "2.5+ г".
 function formatExperienceShort(start, lang) {
   const value = getExperienceValue(start);
@@ -30,5 +32,5 @@ function formatExperienceShort(start, lang) {
     const months = getExperienceMonths(start);
     return `${months || '<1'} ${lang === 'ru' ? 'мес.' : 'mo'}`;
   }
-  return lang === 'ru' ? `${value}+ г` : `${value}+ yr`;
+  return lang === 'ru' ? `${value.toLocaleString('ru-RU')}+ г` : `${value}+ yr`;
 }
