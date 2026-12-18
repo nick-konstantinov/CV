@@ -595,8 +595,8 @@ const mainPageText = {
     ru: 'Имя',
   },
   'contact-form__phone-label': {
-    en: 'Phone (optional)',
-    ru: 'Телефон (необязательно)',
+    en: 'Phone',
+    ru: 'Телефон',
   },
   'contact-form__email-label': {
     en: 'Email',

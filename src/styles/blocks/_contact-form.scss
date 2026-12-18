@@ -158,6 +158,11 @@
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--color-dark);
+
+    &:has(+ :required)::after {
+      content: " *";
+      color: var(--color-error);
+    }
   }
 
   &__input {

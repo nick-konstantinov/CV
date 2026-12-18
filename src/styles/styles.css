@@ -1631,6 +1631,10 @@ p {
   text-transform: uppercase;
   color: var(--color-dark);
 }
+.contact-form__label:has(+ :required)::after {
+  content: " *";
+  color: var(--color-error);
+}
 .contact-form__input {
   appearance: none;
   width: 100%;
