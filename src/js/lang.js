@@ -163,12 +163,12 @@ const mainPageText = {
     ru: 'Верстка',
   },
   'work-examples__subtitle-js': {
-    en: 'Web-apps / js',
-    ru: 'Веб-прилож. / js',
+    en: 'Web-apps | js',
+    ru: 'Веб-прилож. | js',
   },
   'work-examples__subtitle-angular': {
-    en: 'Web-apps / angular',
-    ru: 'Веб-прилож. / angular',
+    en: 'Web-apps | angular',
+    ru: 'Веб-прилож. | angular',
   },
   'awards-title': {
     en: 'Awards',
@@ -219,8 +219,8 @@ const mainPageText = {
     ru: 'Высшее образование',
   },
   'exp__speciality-name-university': {
-    en: '&#171;Production Organization and Management&#187; &#47; Engineer',
-    ru: '&#171;Организация и управление производством&#187; &#47; Инженер',
+    en: '&#171;Production Organization and Management&#187; | Engineer',
+    ru: '&#171;Организация и управление производством&#187; | Инженер',
   },
   'exp__institution-name-university': {
     en: 'Gomel State Technical University named after P.O. Sukhoi',
@@ -247,16 +247,16 @@ const mainPageText = {
     ru: 'Август, 2023',
   },
   'exp__speciality-name-upskill': {
-    en: 'Online training course &#171;UpSkill Me&#187; &#47; JS &#47; Front-End',
-    ru: 'Онлайн-курс &#171;UpSkill Me&#187; &#47; JS &#47; Front-End',
+    en: 'Online training course &#171;UpSkill Me&#187; | JS | Front-End',
+    ru: 'Онлайн-курс &#171;UpSkill Me&#187; | JS | Front-End',
   },
   'exp__date-it-fundementals': {
     en: 'November, 2022',
     ru: 'Ноябрь, 2022',
   },
   'exp__speciality-name-it-fundementals': {
-    en: 'Online training course &#171;IT Fundamentals&#187; &#47; &#171;Basics of Computer Science. Basics of Programming. Math for IT&#187;',
-    ru: 'Онлайн курс &#171;IT Fundamentals&#187; «Основы информатики &#47; Основы программирования &#47; Математика для ИТ&#187;',
+    en: 'Online training course &#171;IT Fundamentals&#187; | &#171;Basics of Computer Science. Basics of Programming. Math for IT&#187;',
+    ru: 'Онлайн курс &#171;IT Fundamentals&#187; «Основы информатики | Основы программирования | Математика для ИТ&#187;',
   },
   'exp__date-from-sl': {
     en: 'March, 2022',
@@ -267,8 +267,8 @@ const mainPageText = {
     ru: 'Апрель, 2022',
   },
   'exp__speciality-name-sl': {
-    en: 'Online training course &#171;HTML5&#187; &#47; &#171;CSS3&#187;',
-    ru: 'Онлайн курс &#171;HTML5&#187; &#47; &#171;CSS3&#187;',
+    en: 'Online training course &#171;HTML5&#187; | &#171;CSS3&#187;',
+    ru: 'Онлайн курс &#171;HTML5&#187; | &#171;CSS3&#187;',
   },
   'exp__date-from-itc': {
     en: 'July, 2021',
@@ -283,15 +283,15 @@ const mainPageText = {
     ru: 'Обучающие курсы &#171;Базовые знания программирования и алгоритмов с использованием языков C и JS&#187;',
   },
   'exp__institution-name-itc': {
-    en: '«IT Class» &#47; Gomel',
-    ru: '«IT Class» &#47; Гомель',
+    en: '«IT Class» | Gomel',
+    ru: '«IT Class» | Гомель',
   },
   'exp__speciality-name-upk': {
     en: 'Training for the profession of &#171;Computer Operator&#187;',
     ru: 'Обучение профессии &#171;Оператор ЭВМ&#187;',
   },
   'exp__institution-name-upk': {
-    en: 'Educational Institution &#171;Inter-School UPK№1&#187; &#47; Gomel',
+    en: 'Educational Institution &#171;Inter-School UPK№1&#187; | Gomel',
     ru: 'УО &#171;Межшкольный УПК №1&#187;',
   },
   'detailed-title-work-exp': {
@@ -427,24 +427,24 @@ const mainPageText = {
     ru: 'Реализовал адаптивную верстку и интерактивные элементы (бургер-меню, поп-апы, формы с валидацией).',
   },
   'exp__institution-name-llc-prom': {
-    en: 'LLC &#171;Prompodgotovka&#187; &#47; Gomel',
-    ru: 'ООО &#171;Промподготовка&#187; &#47; Гомель',
+    en: 'LLC &#171;Prompodgotovka&#187; | Gomel',
+    ru: 'ООО &#171;Промподготовка&#187; | Гомель',
   },
   'exp__speciality-name-teacher': {
     en: 'Teacher',
     ru: 'Преподаватель',
   },
   'exp__institution-name-pei-prom': {
-    en: 'Private Educational Institution &#171;Center for training, advanced training and retraining of workers &#171;Prompodgotovka&ndash;Obrazovanie&#187; &#47; Gomel',
-    ru: 'ЧУО &#171;Центр подготовки, повышения квалификации и переподготовки рабочих &#171;Промподготовка&ndash;Образование&#187; &#47; Гомель',
+    en: 'Private Educational Institution &#171;Center for training, advanced training and retraining of workers &#171;Prompodgotovka&ndash;Obrazovanie&#187; | Gomel',
+    ru: 'ЧУО &#171;Центр подготовки, повышения квалификации и переподготовки рабочих &#171;Промподготовка&ndash;Образование&#187; | Гомель',
   },
   'exp__speciality-name-centrolit': {
     en: 'Process engineer',
     ru: 'Инженер-технолог',
   },
   'exp__institution-name-centrolit': {
-    en: 'OJSC &#171;Gomel Foundry &#171;CENTROLIT&#187; &#47; Gomel',
-    ru: 'ОАО &#171;Гомельский литейных завод &#171;ЦЕНТРОЛИТ&#187; &#47; Гомель',
+    en: 'OJSC &#171;Gomel Foundry &#171;CENTROLIT&#187; | Gomel',
+    ru: 'ОАО &#171;Гомельский литейных завод &#171;ЦЕНТРОЛИТ&#187; | Гомель',
   },
   'references-title': {
     en: 'References',
