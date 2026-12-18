@@ -86,6 +86,7 @@
 
   function skillDurations(text) {
     const normalize = value => value.toLowerCase()
+      .replace(/([a-z])\.js\b/g, '$1js')
       .replace(/1\s*[сc]/g, '1c').replace(/зуп/g, 'zup')
       .replace(/[^a-zа-яё0-9]+/g, ' ').trim();
     const aliases = {
@@ -94,7 +95,8 @@
       'react native': ['rn', 'reactnative'],
       'react testing library': ['rtl'],
       'redux toolkit rtk query': ['redux', 'redux toolkit', 'rtk query'],
-      'next js': ['nextjs'],
+      'nextjs': ['next js'],
+      'react': ['reactjs'],
       'javascript': ['js'],
       'typescript': ['ts'],
       'postgresql': ['postgres'],
@@ -125,6 +127,20 @@
     return [...matches].join(', ');
   }
 
+  function projectStack(text) {
+    const stack = id => document.querySelector('[data-stack="' + id + '"]').textContent;
+    if (/share\s*book/i.test(text)) return 'ShareBook — ' + translate('exp__text-sb-tech-stack', '');
+    if (/community\s*tech|club\s*first/i.test(text)) {
+      return 'CommunityTech Group — ' + translate('exp__text-cf-tech-stack', '');
+    }
+    if (/archi\s*crm|текущ|последн|сейчас|current|latest|recent/i.test(text)) {
+      return 'ArchiCRM — ' + stack('archicrm');
+    }
+    if (/фриланс|freelanc|cctv|видеонаблюден/i.test(text)) return 'CCTV — ' + stack('freelance');
+    if (/благовет|blagovet/i.test(text)) return 'BlagoVet — Astro';
+    return '';
+  }
+
   function offlineReply(text) {
     const ru = getLang() === 'ru';
     const prefix = ru ? 'ИИ временно недоступен. Из резюме: ' : 'AI is temporarily unavailable. From the CV: ';
@@ -135,25 +151,69 @@
     if (/certif|сертификат|rs school|курс react|react course/i.test(text)) {
       return prefix + 'RS School React 2026 Q2 (04.2026–07.2026) — https://app.rs.school/certificate/mt5f3u7g';
     }
+    if (/город|локаци|где (?:он |никита )?(?:жив[её]т|находится|базируется)|откуда|\blocation\b|\bcity\b|where.*\b(live[s]?|based|from|located)\b/i.test(text)) {
+      return quote('address__text');
+    }
+    const programming = /программирован|programming|coding/i.test(text);
+    if (!programming && /английск|русск|язык|\b(english|russian|languages?|speak)\b/i.test(text)) {
+      const language = code => translate('languages-text__' + code + '-title', '') + ' ' +
+        translate('languages-text__' + code + '-level', '');
+      return prefix + language('en') + '. ' + language('ru') + '.';
+    }
     if (/образован|университет|education|degree|university/i.test(text)) {
       const qualification = translate('exp__speciality-name-university', '').replace(/&#171;|&#187;/g, '');
       return prefix + translate('exp__institution-name-university', '') + ' (2008–2013). ' + qualification;
     }
-    if (/стаж|опыт|как давно|сколько (?:времени|работает|использует)|год[аы]? работы|лет|месяц|how long|years?|months?|experience|since when/i.test(text)) {
+    const asksStack = /\bstack\b|стек|technolog|технолог|навык|skills|на ч[её]м|what .*used|built with/i.test(text.replace(/full[- ]stack/gi, ''));
+    if (asksStack) {
+      const project = projectStack(text);
+      if (project) return prefix + project;
+    }
+    const asksExperience = /стаж|опыт|как давно|сколько (?:времени|работает|использует)|год[аы]? работы|лет|месяц|how long|years?|months?|experience|since when/i.test(text);
+    const asksSkill = /работа[ел].* с |знает |владеет |использу[её]т |worked with|familiar with|\b(know|knows|used|use)\b/i.test(text);
+    const asksTiming = /занима[ею]т|уходит на|выгрузк|обработк|how long .*take|time to (?:export|process)/i.test(text);
+    if ((asksExperience || asksSkill) && !asksTiming) {
       const durations = skillDurations(text);
       if (durations) {
+        if (/коммерческ|оплачиваем|commercial|paid|professional/i.test(text)) {
+          return prefix + (ru
+            ? 'Отдельный коммерческий стаж по технологиям не указан. Общий опыт с учётом обучения и личных проектов — '
+            : 'Paid experience is not listed separately by skill. Overall estimates including study and personal projects — ') +
+            durations.replace(/\.?$/, '.');
+        }
         return prefix + durations.replace(/\.?$/, '.') + (ru
           ? ' Примерный стаж может включать обучение и личные проекты.'
           : ' Estimates may include study and personal projects.');
       }
     }
-    if (/sharebook/i.test(text)) {
+    if (/share\s*book/i.test(text)) {
       return prefix + translate('exp__speciality-name-sb', '') + ' (04.2026–06.2026). ' + translate('exp__text-sb-goal-1', '');
     }
-    if (/communitytech|clubfirst/i.test(text)) {
+    if (/community\s*tech|club\s*first/i.test(text)) {
+      if (/ошиб|баг|bug/i.test(text)) return quote('exp__text-cf-goal-1');
+      if (/загруз|lazy load|faster|speed/i.test(text)) return quote('key-achievements-optimized');
+      if (/монореп|monorepo/i.test(text)) return quote('key-achievements-integration');
       return prefix + translate('exp__speciality-name-cf', '') + ' (06.2024–07.2026). ' + translate('key-achievements-platform', '');
     }
     if (/поддержк|обращени|support|tickets/i.test(text)) return quote('archicrm-goal-6');
+    const asksCount = /сколько|количеств|число|how many|number of|count of|volume of/i.test(text);
+    if (asksCount && /сч[её]т|invoic|плат[её]ж|оплат|payments?/i.test(text) && !/секунд|минут|времени|seconds?|minutes?|how long/i.test(text)) {
+      return prefix + (ru
+        ? 'Количество счетов и платежей не указано. Статистика обмена с 1С охватывает разные типы операций.'
+        : 'Invoice and payment counts are not listed. The 1C exchange statistics cover several types of operations.');
+    }
+    if (/uptime|аптайм|доступность системы/i.test(text)) {
+      return prefix + (ru ? 'Доступность системы не указана. ' : 'System uptime is not reported. ') +
+        translate('key-achievements-odata', '');
+    }
+    if (/success rate|successful operations|процент успеш|дол[яю] успеш|успешн.*операци|операци.*успешн|99[.,]7/i.test(text)) {
+      return quote('key-achievements-odata');
+    }
+    if (/settlement|payment processing|process payments|обработк[аиу] (?:оплат|платеж)|зачислени/i.test(text)) {
+      return prefix + (ru
+        ? 'Время обработки платежа не указано. CRM проверяет поступления каждые 5 минут.'
+        : 'Payment processing time is not listed. The CRM checks for incoming payments every 5 minutes.');
+    }
     if (/аренд|бронирован|rental|booking/i.test(text)) return quote('archicrm-goal-3');
     if (/ocr|скан|распознаван|scans/i.test(text)) return quote('archicrm-goal-4');
     if (/зуп|zup|кадров|hiring|termination|\bhr\b/i.test(text)) {
@@ -161,7 +221,7 @@
         ? quote('key-achievements-automation', 'archicrm-goal-2')
         : quote('archicrm-goal-2');
     }
-    if (/сч[её]т|invoic|p95/i.test(text)) {
+    if (/сч[её]т|invoic|p95/i.test(text) || (asksTiming && /выгрузк|export/i.test(text))) {
       return /оплат|плат[её]ж|payment/i.test(text)
         ? quote('key-achievements-automation', 'archicrm-goal-1')
         : quote('archicrm-goal-1');
@@ -178,14 +238,23 @@
     if (/достижен|результат|achiev|results|impact/i.test(text)) {
       return quote('key-achievements-odata', 'key-achievements-tests', 'key-achievements-platform');
     }
-    if (/stack|стек|technolog|технолог|навык|skills/i.test(text)) {
+    if (programming && /язык|language/i.test(text)) return prefix + 'TypeScript, JavaScript, Python.';
+    if (asksStack) {
       return prefix + 'Angular, React, TypeScript, RxJS, NgRx, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.';
     }
     if (/archicrm|последн|текущ|сейчас|recent|current|latest/i.test(text)) {
       return prefix + translate('archicrm-title', '') + ' (07.2026 — ' + translate('archicrm-present', '') + '). ' +
         translate('archicrm-goal-1', '') + ' ' + translate('archicrm-goal-3', '');
     }
-    if (/experience|опыт|работ|стаж|профил|profile|background|about nick|сколько лет|how (?:long|many years)/i.test(text)) {
+    const subject = text.replace(/\b(?:of )?(?:commercial |professional |paid |work |development |total |overall )+experience\b|\bof experience\b/gi, '');
+    const specificSkill = /(?:^|\s)(?:с|со|в|на|по|with|in|using|of)\s+\S/i.test(subject) ||
+      /\b[A-Z][\w.+#-]*\s+experience\b/.test(subject);
+    if (asksSkill || (asksExperience && specificSkill && !/full[- ]?stack|front[- ]?end|back[- ]?end|в разработке/i.test(text))) {
+      return prefix + (ru
+        ? 'В резюме нет данных об опыте с этой технологией. Можно уточнить у Никиты через форму связи.'
+        : 'The CV does not specify experience with this technology. You can ask Nick via the contact form.');
+    }
+    if (asksExperience || /работ|профил|profile|background|about nick/i.test(text)) {
       return quote('profile-text');
     }
     return translate('ai-chat__error', 'Please try again later.');
