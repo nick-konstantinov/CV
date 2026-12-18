@@ -22,5 +22,6 @@ function enableGlassHighlight(control) {
 }
 
 document.querySelectorAll(
-  '.header__cta, .lang-menu__btn, .download-menu, .download-menu__item, .ai-chat__close, .ai-chat__send'
+  '.header__cta, .lang-menu__btn, .download-menu, .download-menu__item, .ai-chat__close, .ai-chat__send, ' +
+  '.contact-modal__close, .contact-form__submit'
 ).forEach(enableGlassHighlight);

@@ -862,26 +862,30 @@
         aria-labelledby="contact-modal-title"
       >
         <div class="contact-modal__inner">
-          <button
-            type="button"
-            class="contact-modal__close"
-            data-contact-close
-            aria-label="Close"
-            data-lang-attr-aria-label="contact-form__close"
-          >
-            &times;
-          </button>
+          <header class="contact-modal__header">
+            <button
+              type="button"
+              class="contact-modal__close"
+              data-contact-close
+              aria-label="Close"
+              data-lang-attr-aria-label="contact-form__close"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 5l14 14M19 5L5 19"/>
+              </svg>
+            </button>
 
-          <h3
-            class="contact-modal__title"
-            id="contact-modal-title"
-            data-lang="contact-form__title"
-          >
-            Get in touch
-          </h3>
-          <p class="contact-modal__subtitle" data-lang="contact-form__subtitle">
-            Drop me a message and I will reply by email.
-          </p>
+            <h3
+              class="contact-modal__title"
+              id="contact-modal-title"
+              data-lang="contact-form__title"
+            >
+              Get in touch
+            </h3>
+            <p class="contact-modal__subtitle" data-lang="contact-form__subtitle">
+              Drop me a message and I will reply by email.
+            </p>
+          </header>
 
           <form class="contact-form__form" data-contact-form novalidate>
             <div class="contact-form__honeypot" aria-hidden="true">

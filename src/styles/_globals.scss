@@ -2,6 +2,20 @@
 
 html {
     font-size: 10px;
+    scrollbar-gutter: stable;
+
+    // The dialog backdrop doesn't cover the reserved scrollbar gutter.
+    &:has(.contact-modal[open]) {
+        background-color: color-mix(in srgb, var(--color-dark), black var(--modal-dimming));
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: dim-gutter 220ms ease-out;
+        }
+    }
+}
+
+@keyframes dim-gutter {
+    from { background-color: var(--color-dark); }
 }
 
 body {

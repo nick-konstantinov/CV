@@ -19,7 +19,7 @@
       modal.setAttribute('open', '');
     }
     document.body.classList.add('no-scroll');
-    const first = form.querySelector('input, textarea');
+    const first = form.querySelector('[data-contact-field] input');
     if (first) setTimeout(() => first.focus(), 50);
   }
 
