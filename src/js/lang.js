@@ -34,10 +34,6 @@ const mainPageText = {
     en: "Present",
     ru: "н. в.",
   },
-  'archicrm-goal-6': {
-    en: "Wrote Django tests for contract renewals, termination requests and changes to termination dates after submission.",
-    ru: "Покрыл тестами Django переоформление договоров, заявки на увольнение и изменение даты увольнения после отправки в 1С:ЗУП.",
-  },
   'archicrm-goal-5': {
     en: "Added invoice tracking for clients and a notification center and PDF contract previews for employees. Updated job selection in the React Native app.",
     ru: "Добавил раздел счетов в кабинет контрагента, центр уведомлений и просмотр договоров в PDF в кабинет сотрудника. Доработал выбор профессии в приложении на React Native.",
@@ -631,8 +627,8 @@ const mainPageText = {
     ru: 'Спросите что угодно...',
   },
   'ai-chat__greeting': {
-    en: "Hi! I am a small AI assistant trained on Nick's CV. Ask me about his experience, stack or how to get in touch.",
-    ru: 'Привет! Я небольшой AI-помощник, обученный на резюме Никиты. Спросите об опыте, стеке или о том, как со мной связаться.',
+    en: "Ask me about Nick’s projects, tech stack or how to get in touch.",
+    ru: 'Спросите о проектах Никиты, его стеке или о том, как с ним связаться.',
   },
   'ai-chat__suggestion-stack': {
     en: 'What is the main stack?',

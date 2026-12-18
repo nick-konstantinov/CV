@@ -16,6 +16,6 @@ app.all('/api/chat', (req, res) => chatHandler(req, res));
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+app.listen(PORT, process.env.CV_BIND_HOST, () => {
   console.log(`Local dev server running at http://localhost:${PORT}`);
 });

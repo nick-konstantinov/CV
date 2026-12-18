@@ -1,6 +1,6 @@
 const CV_CONTEXT = `
 NAME: Mikita Kanstantsinau (Nick Konstantinov)
-ROLE: Frontend Developer (Middle), Angular focus.
+ROLE: Full-stack Developer | Angular, React, TypeScript, Python, Django. Strong frontend background.
 LOCATION: Gomel, Belarus.
 CONTACTS:
   - Email: nick.konstantinov.job@gmail.com
@@ -15,10 +15,31 @@ LANGUAGES:
 CORE STACK:
   HTML5, CSS3, JavaScript, TypeScript, Angular 2+, RxJS, NgRX, Angular Material,
   SCSS, REST API, Swagger, WebSocket, Webpack, npm, BEM, OOP, SOLID, FIRST,
-  Agile (Scrum, Kanban), Git, GitLab CI/CD, Figma, Photoshop.
+  Agile (Scrum, Kanban), Git, GitLab CI/CD, Jira, Figma, Photoshop.
+  React, React Router, Next.js, Redux Toolkit, RTK Query, Zustand, TanStack Query,
+  Axios, Ant Design, Bootstrap, Reactstrap, Formik, Yup, Zod, React Table,
+  Chart.js, ApexCharts, React Native, Astro, Tailwind CSS, SVGR, next-intl.
+  Python, Django, Django REST Framework, Celery, Celery Beat, JWT, OData,
+  SQL, PostgreSQL, Redis, SQLite, Pandas, OpenPyXL, python-docx, PDF.js.
+  Docker and Linux since December 2025, Nginx, Gunicorn, SSH, Vite, ESLint,
+  Prettier, Django TestCase, Jest, Vitest, React Testing Library, MSW, FSD.
 
 CURRENT JOB:
-  CommunityTech Group — Middle Front-end Developer (06.2024 — present).
+  ArchiCRM — Full-stack Developer (React / Python), July 2026 to present.
+  CRM for staffing agencies. React, TypeScript, Zustand, TanStack Query,
+  Ant Design, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.
+  - Automated invoice export and posting to 1C (1С) via OData, scheduled
+    payment imports with Celery, automatic allocation and balance reporting.
+  - Integrated 1C:ZUP (1С:ЗУП) for batch hiring and termination with previews
+    and status tracking.
+  - Built a rental module with a room booking calendar preventing overlapping
+    reservations, deposit and utility tracking and property profitability reports.
+  - Implemented bulk rate changes and duplicate payroll safeguards.
+  - Added invoice tracking in the client portal, employee notifications and
+    PDF previews. Updated job selection in the React Native app.
+
+PREVIOUS:
+  CommunityTech Group — Middle Front-end Developer (06.2024 — 07.2026).
   Team of 14 people. Projects: ClubFirst, ClubFirst Ladies, ClubFirst Future,
   Opora, Future Leaders, AUZ, CTG, VQ, TNE team — web apps for business
   communities. Stack: Angular, TypeScript, RxJS, NgRX, Angular Material,
@@ -36,7 +57,7 @@ CURRENT JOB:
     - Represented the frontend team in daily stand-ups, handled releases,
       participated in planning and estimation, coordinated with other teams.
 
-KEY ACHIEVEMENTS:
+COMMUNITYTECH GROUP ACHIEVEMENTS:
   - Delivered 40+ features (profiles, chats, events, billing, admin panels).
   - Fixed 80+ bugs, significantly improving platform stability.
   - Completed 9 customizations of web applications to match clients' branding.
@@ -44,10 +65,22 @@ KEY ACHIEVEMENTS:
   - Contributed to frontend migration to a monorepo (30-40% faster integration).
 
 PREVIOUS:
+  ShareBook — Front-end Developer (04.2026 — 06.2026), open-source book exchange.
+  Team of 6. Migrated profiles to Next.js Server Components, built reusable
+  React widgets using Feature-Sliced Design, used RTK Query, MSW and SCSS.
+  https://github.com/ShareBookCode/FrontEnd
+
   Freelance — Front-end Developer (12.2023 — 06.2024).
   Project: cctv-montaj.ru. Stack: HTML5, CSS3, SCSS, JS, jQuery, PHP.
   Responsive layouts, interactive elements (burger menus, pop-ups, forms
   with validation).
+
+PORTFOLIO:
+  BlagoVet (БлагоВет), veterinary clinic in Gomel, Astro: https://blagovet.by/
+
+CERTIFICATE:
+  The Rolling Scopes School (RS School), React 2026 Q2, July 22, 2026.
+  Verification: https://app.rs.school/certificate/mt5f3u7g
 
 EDUCATION:
   - Gomel State Technical University named after P.O. Sukhoi (2008-2013),
@@ -66,7 +99,7 @@ HOW HE WORKS:
   - Code review focused on correctness and business logic.
 
 AI IN HIS WORK:
-  - Tools: Claude Code, Cursor, ChatGPT.
+  - Tools: Claude Code, Codex, Cursor, ChatGPT.
   - Uses AI as a drafting partner: boilerplate, types, tests, exploring
     unfamiliar APIs, parsing stack traces.
   - Never delegates understanding — final decision is his and AI output

@@ -21,7 +21,7 @@
 - `local-server.js` — Express, раздаёт `src/` и подключает обработчики; один и тот же сервер используется и локально (`npm run dev:local`), и на Render (`npm start`)
 - `api/contact.js` — отправка писем через **Brevo HTTP API**
   (`/v3/smtp/email`); одно письмо за POST — автору
-- `api/chat.js` — прокси к **Groq API** (`llama-3.3-70b-versatile`), системный промпт с CV-контекстом + tool `open_contact_form`, который модель может вызвать, если пользователь явно хочет связаться
+- `api/chat.js` — прокси к **Groq API** (`openai/gpt-oss-20b`), системный промпт с CV-контекстом + tool `open_contact_form`, который модель может вызвать, если пользователь явно хочет связаться
 - `api/_lib/cors.js` — CORS-allowlist (GH Pages + localhost + сам Render)
 - `api/_lib/validate.js` — серверная валидация полей и HTML-escape
 - `api/_lib/cvContext.js` — текстовое описание CV для системного промпта
@@ -79,6 +79,7 @@ npm run watch:css
    MAIL_SENDER_NAME=CV Contact Form
    MAIL_OWNER=your.account@gmail.com          # куда падают письма из формы
    GROQ_API_KEY=gsk_...
+   GROQ_MODEL=openai/gpt-oss-20b
    ALLOWED_ORIGIN=https://nick-konstantinov.github.io,http://localhost:3000,http://127.0.0.1:3000
    ```
 4. Запустите локальный сервер:
@@ -89,7 +90,8 @@ npm run watch:css
    ```
 
    Express раздаёт `src/` как корень и подключает `/api/contact`
-   и `/api/chat`.
+   и `/api/chat`. Для предпросмотра в JetBrains на порту 63342 также
+   запустите этот сервер на порту 3000. Модель можно изменить через `GROQ_MODEL`.
 
 ---
 

@@ -2,7 +2,7 @@ const { applyCors } = require('./_lib/cors');
 const { CV_CONTEXT } = require('./_lib/cvContext');
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 
 const TOOLS = [
   {
@@ -26,10 +26,12 @@ const TOOLS = [
 ];
 
 function systemPrompt(lang) {
+  const now = new Date();
+  const months = (now.getUTCFullYear() - 2023) * 12 + now.getUTCMonth() - 11;
   const langName = lang === 'ru' ? 'Russian' : 'English';
   return [
     "You are a helpful AI assistant embedded on Nick Konstantinov's CV website.",
-    'You answer questions about Nick (Mikita Kanstantsinau), a Frontend Developer,',
+    'You answer questions about Nick (Mikita Kanstantsinau), a Full-stack Developer,',
     'based strictly on the CV context below. Keep answers short and concrete —',
     'usually 1-3 sentences, never more than a short paragraph.',
     '',
@@ -42,7 +44,11 @@ function systemPrompt(lang) {
     'leave contact details or get in touch, call the open_contact_form tool',
     'instead of just describing the form.',
     '',
+    'Use plain text without Markdown. In Russian, call him Никита Константинов.',
+    'For contact details alone, give the email or Telegram without opening the form.',
+    'Do not invent facts or claim that a message has been sent.',
     'CV context:',
+    `Commercial experience since December 2023: ${Math.floor(months / 12)} years and ${months % 12} months. Do not add overlapping roles.`,
     CV_CONTEXT,
   ].join('\n');
 }
@@ -85,7 +91,8 @@ module.exports = async function handler(req, res) {
     tools: TOOLS,
     tool_choice: 'auto',
     temperature: 0.5,
-    max_tokens: 500,
+    max_completion_tokens: 1024,
+    ...(MODEL.startsWith('openai/gpt-oss-') ? { reasoning_effort: 'low' } : {}),
   };
 
   try {
@@ -96,11 +103,12 @@ module.exports = async function handler(req, res) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(25000),
     });
 
     if (!groqRes.ok) {
-      const errText = await groqRes.text();
-      console.error('groq upstream error', groqRes.status, errText);
+      const failure = await groqRes.json().catch(() => ({}));
+      console.error('Groq request failed', MODEL, groqRes.status, failure.error?.code);
       return res.status(502).json({ error: 'chat-upstream' });
     }
 
@@ -113,14 +121,15 @@ module.exports = async function handler(req, res) {
     const message = choice.message || {};
     const tools = Array.isArray(message.tool_calls)
       ? message.tool_calls
-          .filter((t) => t && t.type === 'function' && t.function)
+          .filter((t) => t && t.type === 'function' && t.function?.name === 'open_contact_form')
           .map((t) => ({ name: t.function.name }))
       : [];
 
-    return res.status(200).json({
-      reply: typeof message.content === 'string' ? message.content : '',
-      tools,
-    });
+    const reply = typeof message.content === 'string' ? message.content.trim() : '';
+    if (!reply && !tools.length) {
+      return res.status(502).json({ error: 'chat-empty-response' });
+    }
+    return res.status(200).json({ reply, tools });
   } catch (err) {
     console.error('chat handler error', err && err.message ? err.message : err);
     return res.status(502).json({ error: 'chat-failed' });

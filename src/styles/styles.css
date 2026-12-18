@@ -1276,6 +1276,7 @@ p {
 }
 .work-exp .exp__item:last-child::after {
   left: 0.5rem;
+  top: calc(1.105rem + 6px);
 }
 .work-exp__content {
   position: relative;
@@ -1285,13 +1286,13 @@ p {
 .work-exp__content-item::before {
   content: "";
   position: absolute;
-  top: 0.35rem;
+  top: 1.105rem;
   left: 0.1rem;
   width: 8px;
   height: 8px;
   background-color: var(--color-black);
   z-index: 1;
-  transform: rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
 }
 .work-exp__content::before {
   content: "";

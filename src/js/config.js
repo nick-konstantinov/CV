@@ -5,6 +5,10 @@
 
   function detectApiBase() {
     const host = window.location.hostname;
+    // JetBrains serves static files only. The local Express server handles API calls.
+    if ((host === 'localhost' || host === '127.0.0.1') && location.port === '63342') {
+      return 'http://127.0.0.1:3000';
+    }
     if (
       host === 'localhost' ||
       host === '127.0.0.1' ||
