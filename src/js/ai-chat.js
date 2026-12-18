@@ -74,6 +74,7 @@
         input.value = btn.textContent;
         form.requestSubmit();
       });
+      enableGlassHighlight(btn);
       suggestionsEl.appendChild(btn);
     });
   }
