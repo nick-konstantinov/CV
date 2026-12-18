@@ -12,11 +12,12 @@ function checkBrowserLang() {
   }
 }
 
-// Set the language when loading the page
-let currentLang = localStorage.getItem('language') || checkBrowserLang() || 'en';
-const langBtns = document.querySelectorAll('[data-btn]');
-
-const commercialExperience = getExperienceValue('2023-12');
+// The chat API reads the same translations without initializing the browser UI.
+const browser = typeof document !== 'undefined';
+let currentLang = browser ? localStorage.getItem('language') || checkBrowserLang() || 'en' : 'en';
+const langBtns = browser ? document.querySelectorAll('[data-btn]') : [];
+const experience = browser ? { getExperienceValue, formatExperienceLong } : require('./experience');
+const commercialExperience = experience.getExperienceValue('2023-12');
 
 // Text for main page
 const mainPageText = {
@@ -182,7 +183,7 @@ const mainPageText = {
   },
   'profile-text': {
     en: `Full-stack developer with ${commercialExperience}+ years of professional experience and a focus on Angular, React and TypeScript. I build enterprise applications, design REST APIs with Python and Django, and integrate external services to automate HR and finance workflows. I also write automated tests, optimize performance and support applications in production.`,
-    ru: `Full-stack разработчик. ${formatExperienceLong(commercialExperience, 'ru')} коммерческого опыта. Специализируюсь на Angular, React и TypeScript. Разрабатываю корпоративные приложения, проектирую REST API на Python и Django, интегрирую внешние сервисы. Автоматизирую финансовые и кадровые процессы, пишу автотесты, оптимизирую производительность и сопровождаю приложения в production.`,
+    ru: `Full-stack разработчик. ${experience.formatExperienceLong(commercialExperience, 'ru')} коммерческого опыта. Специализируюсь на Angular, React и TypeScript. Разрабатываю корпоративные приложения, проектирую REST API на Python и Django, интегрирую внешние сервисы. Автоматизирую финансовые и кадровые процессы, пишу автотесты, оптимизирую производительность и сопровождаю приложения в production.`,
   },
   'detailed-title-key-achievements': {
     en: 'Key achievements',
@@ -637,8 +638,8 @@ const mainPageText = {
     ru: 'Спросите что угодно...',
   },
   'ai-chat__greeting': {
-    en: "Ask me about Nick’s projects, tech stack or how to get in touch.",
-    ru: 'Спросите о проектах Никиты, его стеке или о том, как с ним связаться.',
+    en: "Ask about Nick’s tech stack, projects, results or how to reach him.",
+    ru: 'Спросите о стеке, проектах и достижениях Никиты или о том, как с ним связаться.',
   },
   'ai-chat__suggestion-stack': {
     en: 'What is the main stack?',
@@ -647,6 +648,10 @@ const mainPageText = {
   'ai-chat__suggestion-experience': {
     en: 'Tell me about recent experience',
     ru: 'Расскажи про последний опыт',
+  },
+  'ai-chat__suggestion-results': {
+    en: 'What are his key achievements?',
+    ru: 'Какие ключевые достижения?',
   },
   'ai-chat__suggestion-contact': {
     en: 'How can I get in touch?',
@@ -662,14 +667,15 @@ const mainPageText = {
   },
 };
 
-window.mainPageText = mainPageText;
+if (browser) window.mainPageText = mainPageText;
+else module.exports = mainPageText;
 
 // Append the commercial-experience counter to the work-experience title.
 // getExperienceValue / formatExperienceLong come from experience.js.
 (function appendExperienceToTitle() {
   const title = mainPageText['detailed-title-work-exp'];
-  title.en = `Work experience (${formatExperienceLong(commercialExperience, 'en')})`;
-  title.ru = `Опыт работы (${formatExperienceLong(commercialExperience, 'ru')})`;
+  title.en = `Work experience (${experience.formatExperienceLong(commercialExperience, 'en')})`;
+  title.ru = `Опыт работы (${experience.formatExperienceLong(commercialExperience, 'ru')})`;
 })();
 
 function changeLangAnimatedGrouped() {
@@ -709,7 +715,7 @@ function changeLangAnimatedGrouped() {
 }
 
 // Change language
-changeLangAnimatedGrouped();
+if (browser) changeLangAnimatedGrouped();
 
 function removeActiveClass(arr, activeClass) {
   arr.forEach(elem => {
@@ -732,7 +738,7 @@ function checkActiveLangBtn() {
 }
 
 // Check the active class of the language button
-checkActiveLangBtn();
+if (browser) checkActiveLangBtn();
 
 // Change language when clicking language buttons
 langBtns.forEach(btn => {

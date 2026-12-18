@@ -1,5 +1,5 @@
 const { applyCors } = require('./_lib/cors');
-const { CV_CONTEXT } = require('./_lib/cvContext');
+const { getCvContext } = require('./_lib/cvContext');
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
@@ -49,7 +49,10 @@ function systemPrompt(lang) {
     'Do not invent facts or claim that a message has been sent.',
     'CV context:',
     `Commercial experience since December 2023: ${Math.floor(months / 12)} years and ${months % 12} months. Do not add overlapping roles.`,
-    CV_CONTEXT,
+    'Skill durations are approximate and may include study. Never describe them as years of paid work. Use the job dates for commercial experience.',
+    'For achievements, select 2–3 relevant metrics and identify the correct employer. For a general overview, cover both frontend and backend.',
+    'Use third person when paraphrasing the first-person CV. If the CV lacks a detail, say so.',
+    getCvContext(lang),
   ].join('\n');
 }
 

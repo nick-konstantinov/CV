@@ -62,6 +62,7 @@
     const keys = [
       'ai-chat__suggestion-stack',
       'ai-chat__suggestion-experience',
+      'ai-chat__suggestion-results',
       'ai-chat__suggestion-contact',
     ];
     keys.forEach((key) => {
@@ -86,19 +87,53 @@
   function offlineReply(text) {
     const ru = getLang() === 'ru';
     const prefix = ru ? 'ИИ временно недоступен. Из резюме: ' : 'AI is temporarily unavailable. From the CV: ';
-    if (/contact|связ|написать|email|почт|телеграм|telegram/i.test(text)) {
+    if (/contact|get in touch|reach him|связ|написать|email|почт|телеграм|telegram/i.test(text)) {
       return prefix + 'nick.konstantinov.job@gmail.com · t.me/nick_konstantinov';
     }
-    if (/certif|сертификат|rs school/i.test(text)) {
-      return prefix + 'RS School React 2026 Q2 (22.07.2026) — https://app.rs.school/certificate/mt5f3u7g';
+    const quote = (...keys) => prefix + keys.map(key => translate(key, '')).join(' ');
+    if (/certif|сертификат|rs school|курс react|react course/i.test(text)) {
+      return prefix + 'RS School React 2026 Q2 (04.2026–07.2026) — https://app.rs.school/certificate/mt5f3u7g';
+    }
+    if (/образован|университет|education|degree|university/i.test(text)) {
+      const qualification = translate('exp__speciality-name-university', '').replace(/&#171;|&#187;/g, '');
+      return prefix + translate('exp__institution-name-university', '') + ' (2008–2013). ' + qualification;
+    }
+    if (/sharebook/i.test(text)) {
+      return prefix + translate('exp__speciality-name-sb', '') + ' (04.2026–06.2026). ' + translate('exp__text-sb-goal-1', '');
+    }
+    if (/communitytech|clubfirst/i.test(text)) {
+      return prefix + translate('exp__speciality-name-cf', '') + ' (06.2024–07.2026). ' + translate('key-achievements-platform', '');
+    }
+    if (/поддержк|обращени|support|tickets/i.test(text)) return quote('archicrm-goal-6');
+    if (/аренд|бронирован|rental|booking/i.test(text)) return quote('archicrm-goal-3');
+    if (/ocr|скан|распознаван|scans/i.test(text)) return quote('archicrm-goal-4');
+    if (/зуп|zup|кадров|hiring/i.test(text)) return quote('archicrm-goal-2');
+    if (/счет|счёт|invoice|p95/i.test(text)) return quote('archicrm-goal-1');
+    if (/оплат|платеж|платёж|payment/i.test(text)) return quote('key-achievements-automation');
+    if (/1[сc]|odata/i.test(text)) return quote('key-achievements-odata', 'key-achievements-automation');
+    if (/автотест|тестирован|automated tests|testing/i.test(text)) return quote('key-achievements-tests');
+    if (/достижен|результат|achiev|results|impact/i.test(text)) {
+      return quote('key-achievements-odata', 'key-achievements-tests', 'key-achievements-platform');
+    }
+    if (/сколько|стаж|лет|месяц|опыт|how long|years|months|experience/i.test(text)) {
+      const normalize = value => value.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, ' ').trim();
+      const query = ' ' + normalize(text) + ' ';
+      const skills = Array.from(document.querySelectorAll('#skills-list .skills__item')).map(item => ({
+        name: item.querySelector('.skills__item-label').textContent,
+        duration: item.querySelector('.skills__item-years').textContent,
+      }));
+      const matches = skills.filter(({name}) => query.includes(' ' + normalize(name) + ' '));
+      if (matches.length) return prefix + matches.map(skill => skill.name + ' — ' + skill.duration).join(', ');
     }
     if (/stack|стек|technolog|технолог|навык|skills/i.test(text)) {
-      return prefix + 'Angular, React, TypeScript, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.';
+      return prefix + 'Angular, React, TypeScript, RxJS, NgRx, Python, Django REST Framework, PostgreSQL, Celery, Redis, Docker.';
     }
-    if (/experience|опыт|работ|archicrm|current role/i.test(text)) {
-      return prefix + (ru
-        ? 'С июля 2026 года Никита работает в ArchiCRM как Full-stack Developer (React / Python). Реализовал интеграции с 1С и календарь бронирования помещений.'
-        : 'Since July 2026, Nick has worked at ArchiCRM as a Full-stack Developer (React / Python). He built 1C integrations and a rental booking calendar.');
+    if (/archicrm|последн|текущ|сейчас|recent|current|latest/i.test(text)) {
+      return prefix + translate('archicrm-title', '') + ' (07.2026 — ' + translate('archicrm-present', '') + '). ' +
+        translate('archicrm-goal-1', '') + ' ' + translate('archicrm-goal-3', '');
+    }
+    if (/experience|опыт|работ|стаж|профил|profile|background|about nick/i.test(text)) {
+      return quote('profile-text');
     }
     return translate('ai-chat__error', 'Please try again later.');
   }
