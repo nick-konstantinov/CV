@@ -171,12 +171,12 @@ svg * {
   font-style: italic;
   font-display: swap;
 }
-.ai-chat__launcher, .skills__toggle, .ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
+.ai-chat__launcher, .skills__toggle, .back-to-top, .ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
   isolation: isolate;
   border: 0;
   background: transparent;
 }
-.ai-chat__launcher::before, .skills__toggle::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
+.ai-chat__launcher::before, .skills__toggle::before, .back-to-top::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -189,16 +189,16 @@ svg * {
   box-shadow: inset 1px 1.5px 1px rgba(255, 255, 255, 0.95), inset -1px -1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(76, 94, 139, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ai-chat__launcher::before, .skills__toggle::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
+  .ai-chat__launcher::before, .skills__toggle::before, .back-to-top::before, .ai-chat__close::before, .ai-chat__send::before, .ai-chat__suggestion::before, .contact-modal__close::before, .contact-form__submit::before, .download-menu::before, .download-menu__item::before, .lang-menu__btn::before, .header__cta::before {
     background-color: rgba(255, 255, 255, 0.8);
   }
 }
 
-.ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
+.back-to-top, .ai-chat__close, .ai-chat__send, .ai-chat__suggestion, .contact-modal__close, .contact-form__submit, .download-menu, .download-menu__item, .lang-menu__btn, .header__cta {
   color: var(--color-dark);
   box-shadow: 0 4px 10px rgba(24, 31, 57, 0.13), 0 1px 3px rgba(24, 31, 57, 0.1);
 }
-.ai-chat__close::after, .ai-chat__send::after, .ai-chat__suggestion::after, .contact-modal__close::after, .contact-form__submit::after, .download-menu::after, .download-menu__item::after, .lang-menu__btn::after, .header__cta::after {
+.back-to-top::after, .ai-chat__close::after, .ai-chat__send::after, .ai-chat__suggestion::after, .contact-modal__close::after, .contact-form__submit::after, .download-menu::after, .download-menu__item::after, .lang-menu__btn::after, .header__cta::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -209,11 +209,11 @@ svg * {
   opacity: 0;
   transition: opacity 0.18s;
 }
-.has-highlight.ai-chat__close::after, .has-highlight.ai-chat__send::after, .has-highlight.ai-chat__suggestion::after, .has-highlight.contact-modal__close::after, .has-highlight.contact-form__submit::after, .has-highlight.download-menu::after, .has-highlight.download-menu__item::after, .has-highlight.lang-menu__btn::after, .has-highlight.header__cta::after {
+.has-highlight.back-to-top::after, .has-highlight.ai-chat__close::after, .has-highlight.ai-chat__send::after, .has-highlight.ai-chat__suggestion::after, .has-highlight.contact-modal__close::after, .has-highlight.contact-form__submit::after, .has-highlight.download-menu::after, .has-highlight.download-menu__item::after, .has-highlight.lang-menu__btn::after, .has-highlight.header__cta::after {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ai-chat__close::after, .ai-chat__send::after, .ai-chat__suggestion::after, .contact-modal__close::after, .contact-form__submit::after, .download-menu::after, .download-menu__item::after, .lang-menu__btn::after, .header__cta::after {
+  .back-to-top::after, .ai-chat__close::after, .ai-chat__send::after, .ai-chat__suggestion::after, .contact-modal__close::after, .contact-form__submit::after, .download-menu::after, .download-menu__item::after, .lang-menu__btn::after, .header__cta::after {
     display: none;
   }
 }
@@ -1762,11 +1762,52 @@ p {
     transform: rotate(360deg);
   }
 }
+.back-to-top,
 .ai-chat__launcher {
   position: fixed;
   right: max(0.5rem, (100vw - 1100px) / 2 + 0.5rem);
   bottom: 2.4rem;
   z-index: 30;
+}
+@media (max-width: 650px) {
+  .back-to-top,
+  .ai-chat__launcher {
+    right: 1.6rem;
+    bottom: 1.6rem;
+  }
+}
+
+.back-to-top {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: 0.6rem;
+  margin-bottom: 7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition: opacity 180ms, transform 180ms, visibility 180ms;
+}
+.back-to-top--visible:not(:has(+ .ai-chat__launcher--hidden)) {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (hover: hover) {
+  .back-to-top--visible:not(:has(+ .ai-chat__launcher--hidden)):hover {
+    transform: translateY(-2px);
+  }
+}
+@media (hover: none) {
+  .back-to-top--visible:not(:has(+ .ai-chat__launcher--hidden)):active {
+    transform: translateY(-2px);
+  }
+}
+
+.ai-chat__launcher {
   width: 5.6rem;
   height: 5.6rem;
   display: inline-flex;
@@ -1777,12 +1818,6 @@ p {
   box-shadow: 0 8px 20px rgba(24, 31, 57, 0.18), 0 2px 5px rgba(24, 31, 57, 0.12);
   cursor: pointer;
   transition: transform 0.15s;
-}
-@media (max-width: 650px) {
-  .ai-chat__launcher {
-    right: 1.6rem;
-    bottom: 1.6rem;
-  }
 }
 @media (hover: hover) {
   .ai-chat__launcher:hover {

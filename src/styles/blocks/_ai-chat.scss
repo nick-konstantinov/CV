@@ -1,15 +1,51 @@
 @use '../index' as *;
 
-$ai-chat-edge: max(0.5rem, calc((100vw - 1100px) / 2 + 0.5rem));
+$floating-edge: max(0.5rem, calc((100vw - 1100px) / 2 + 0.5rem));
+$launcher-size: 5.6rem;
+
+.back-to-top,
+.ai-chat__launcher {
+  position: fixed;
+  right: $floating-edge;
+  bottom: 2.4rem;
+  z-index: 30;
+
+  @include mobile {
+    right: 1.6rem;
+    bottom: 1.6rem;
+  }
+}
+
+.back-to-top {
+  @extend %glass-control;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: calc(($launcher-size - 4.4rem) / 2);
+  margin-bottom: $launcher-size + 1.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition: opacity 180ms, transform 180ms, visibility 180ms;
+
+  &--visible:not(:has(+ .ai-chat__launcher--hidden)) {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+
+    @include hover {
+      transform: translateY(-2px);
+    }
+  }
+}
 
 .ai-chat {
   &__launcher {
-    position: fixed;
-    right: $ai-chat-edge;
-    bottom: 2.4rem;
-    z-index: 30;
-    width: 5.6rem;
-    height: 5.6rem;
+    width: $launcher-size;
+    height: $launcher-size;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -21,11 +57,6 @@ $ai-chat-edge: max(0.5rem, calc((100vw - 1100px) / 2 + 0.5rem));
       0 2px 5px rgba(24, 31, 57, 0.12);
     cursor: pointer;
     transition: transform 0.15s;
-
-    @include mobile {
-      right: 1.6rem;
-      bottom: 1.6rem;
-    }
 
     @include hover {
       --aura-opacity: 1;
@@ -102,7 +133,7 @@ $ai-chat-edge: max(0.5rem, calc((100vw - 1100px) / 2 + 0.5rem));
 
   &__panel {
     position: fixed;
-    right: $ai-chat-edge;
+    right: $floating-edge;
     bottom: 2.4rem;
     z-index: 31;
     width: min(36rem, calc(100vw - 4rem));

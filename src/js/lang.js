@@ -650,6 +650,10 @@ const mainPageText = {
     en: 'Message should be at least 5 characters.',
     ru: 'Сообщение должно содержать не менее 5 символов.',
   },
+  'back-to-top': {
+    en: 'Back to top',
+    ru: 'Наверх',
+  },
   'ai-chat__launcher-aria': {
     en: 'Open AI assistant',
     ru: 'Открыть AI-помощника',
