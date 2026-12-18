@@ -167,12 +167,12 @@ const mainPageText = {
     ru: 'Вёрстка',
   },
   'work-examples__subtitle-js': {
-    en: 'Web Applications | JavaScript',
-    ru: 'Веб-приложения | JavaScript',
+    en: 'Web-apps | JS',
+    ru: 'Веб-прилож. | JS',
   },
   'work-examples__subtitle-angular': {
-    en: 'Web Applications | Angular',
-    ru: 'Веб-приложения | Angular',
+    en: 'Web-apps | Angular',
+    ru: 'Веб-прилож. | Angular',
   },
   'awards-title': {
     en: 'Awards',
