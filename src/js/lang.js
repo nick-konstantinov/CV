@@ -16,8 +16,48 @@ function checkBrowserLang() {
 let currentLang = localStorage.getItem('language') || checkBrowserLang() || 'en';
 const langBtns = document.querySelectorAll('[data-btn]');
 
+const commercialExperience = getExperienceValue('2023-12');
+const fullYears = Math.floor(commercialExperience);
+const experienceRu = `${fullYears}${Number.isInteger(commercialExperience) ? '' : ' с половиной'} ${pluralYearsRu(fullYears) === 'год' ? 'годом' : 'годами'}`;
+
 // Text for main page
 const mainPageText = {
+  'cert-title': {
+    en: "Certificates",
+    ru: "Сертификаты",
+  },
+  'archicrm-description': {
+    en: "CRM for staffing agencies that manage employee contracts, payroll and client billing.",
+    ru: "CRM для аутстаффинга персонала, кадрового учёта и расчётов с контрагентами.",
+  },
+  'archicrm-present': {
+    en: "Present",
+    ru: "н. в.",
+  },
+  'archicrm-goal-6': {
+    en: "Wrote Django tests for contract renewals, termination requests and changes to termination dates after submission.",
+    ru: "Покрыл тестами Django переоформление договоров, заявки на увольнение и изменение даты увольнения после отправки в 1С:ЗУП.",
+  },
+  'archicrm-goal-5': {
+    en: "Added invoice tracking for clients and a notification center and PDF contract previews for employees. Updated job selection in the React Native app.",
+    ru: "Добавил раздел счетов в кабинет контрагента, центр уведомлений и просмотр договоров в PDF в кабинет сотрудника. Доработал выбор профессии в приложении на React Native.",
+  },
+  'archicrm-goal-4': {
+    en: "Added bulk rate changes with per-employee results and safeguards against duplicate payroll entries.",
+    ru: "Реализовал массовую смену тарифов с отчётом по каждому сотруднику и защиту от повторных начислений в ведомостях.",
+  },
+  'archicrm-goal-3': {
+    en: "Built the rental module with a room booking calendar that prevents double bookings. Added deposit and utility tracking and profitability reports by property.",
+    ru: "Разработал раздел «Аренда» с календарём бронирования помещений и проверкой пересечений дат. Добавил учёт залогов и коммунальных расходов, а также отчёт о доходности объектов.",
+  },
+  'archicrm-goal-2': {
+    en: "Integrated 1C:ZUP for batch hiring and termination. Added a preview before submission and tracked the status of each request in the employee contract.",
+    ru: "Интегрировал CRM с 1С:ЗУП для пакетного оформления приёма и увольнения сотрудников. Добавил предпросмотр перед отправкой и статусы заявок в карточке договора.",
+  },
+  'archicrm-goal-1': {
+    en: "Integrated 1C via OData to issue invoices and import payments on a Celery schedule. Added automatic payment allocation and a dashboard for outstanding balances and overpayments.",
+    ru: "Реализовал обмен с 1С по OData. Автоматизировал выгрузку и проведение счетов, импорт и разнесение оплат по расписанию через Celery. Вывел задолженности и переплаты на дашборд.",
+  },
   'first-name': {
     en: 'Mikita',
     ru: 'Никита',
@@ -27,8 +67,8 @@ const mainPageText = {
     ru: 'Константинов',
   },
   'professional-title': {
-    en: 'Frontend Developer',
-    ru: 'Фронтенд-разработчик',
+    en: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
+    ru: "Full-stack Developer | Angular, React, TypeScript, Python, Django",
   },
   'contacts__title': {
     en: 'Contacts',
@@ -139,8 +179,8 @@ const mainPageText = {
     ru: 'Профиль',
   },
   'profile-text': {
-    en: 'Front-end developer with experience in building user interfaces, admin panels, and customized web platforms. Participate in planning, requirement refinement, and cross-team collaboration. Represent the frontend team in daily stand-ups and take part in releases and code reviews.',
-    ru: 'Front-end разработчик с опытом создания интерфейсов, админ-панелей и кастомизации веб-платформ. Участвую в планировании, проработке требований и взаимодействии между командами. Представляю фронтенд на дейликах, участвую в релизах и код-ревью.',
+    en: `I’m a full-stack developer with over ${commercialExperience} years of professional experience and a strong background in front-end development. I build web applications with Angular, React and TypeScript and develop REST APIs and server-side logic with Python and Django. I’ve built enterprise systems, integrated third-party services and automated business processes. I work across the full development cycle, from requirements analysis and architecture design to testing, releases and production support.`,
+    ru: `Full-stack разработчик с более чем ${experienceRu} коммерческого опыта и сильной экспертизой во фронтенде. Специализируюсь на разработке веб-приложений на Angular, React и TypeScript, проектировании REST API и серверной логики на Python и Django. Имею опыт разработки корпоративных систем, интеграции внешних сервисов и автоматизации бизнес-процессов. Участвую во всём цикле разработки — от анализа требований и проектирования архитектуры до тестирования, релизов и сопровождения в production.`,
   },
   'detailed-title-key-achievements': {
     en: 'Key achievements',
@@ -250,10 +290,6 @@ const mainPageText = {
     en: 'ShareBook – Front-end Developer',
     ru: 'ShareBook – Front-end разработчик',
   },
-  'exp__text-sb-end-time': {
-    en: 'Present',
-    ru: 'по н.в.',
-  },
   'exp__text-sb-description': {
     en: 'Book-sharing (bookcrossing) platform for exchanging and giving away books',
     ru: 'Платформа для обмена книгами (буккроссинг): обмен и безвозмездная отдача книг',
@@ -286,10 +322,6 @@ const mainPageText = {
     en: 'CommunityTech Group – Middle Front-end developer',
     ru: 'CommunityTech Group – Middle Front-end разработчик',
   },
-  'exp__text-cf-end-time': {
-    en: 'Present',
-    ru: 'по н.в.',
-  },
   'exp__text-prjs-title': {
     en: 'Projects:',
     ru: 'Проекты:',
@@ -308,7 +340,7 @@ const mainPageText = {
   },
   'exp__text-tech-stack-title': {
     en: 'Tech stack:',
-    ru: 'Технологический стек',
+    ru: 'Технологический стек:',
   },
   'exp__text-cf-team-title': {
     en: 'Team:',
@@ -459,8 +491,8 @@ const mainPageText = {
     ru: 'AI в повседневной работе',
   },
   'how-i-work__ai-1': {
-    en: '<span class="how-i-work__tag">tools</span> Claude Code, Cursor, ChatGPT — depending on the task: refactors and routine in IDE, research / debugging in chat.',
-    ru: '<span class="how-i-work__tag">инструменты</span> Claude Code, Cursor, ChatGPT — в зависимости от задачи: рефакторинг и рутина в IDE, исследование и дебаг в чате.',
+    en: '<span class="how-i-work__tag">tools</span> Claude Code, Codex, Cursor, ChatGPT — depending on the task: refactors and routine in IDE, research / debugging in chat.',
+    ru: '<span class="how-i-work__tag">инструменты</span> Claude Code, Codex, Cursor, ChatGPT — в зависимости от задачи: рефакторинг и рутина в IDE, исследование и дебаг в чате.',
   },
   'how-i-work__ai-2': {
     en: '<span class="how-i-work__tag">how</span> Treat AI as a drafting partner: boilerplate, types, tests, exploring unfamiliar APIs, parsing stack traces.',
@@ -629,10 +661,9 @@ window.mainPageText = mainPageText;
 // Append the commercial-experience counter to the work-experience title.
 // getExperienceValue / formatExperienceLong come from experience.js.
 (function appendExperienceToTitle() {
-  const value = getExperienceValue('2023-12');
   const title = mainPageText['detailed-title-work-exp'];
-  title.en = `Work experience (${formatExperienceLong(value, 'en')})`;
-  title.ru = `Опыт работы (${formatExperienceLong(value, 'ru')})`;
+  title.en = `Work experience (${formatExperienceLong(commercialExperience, 'en')})`;
+  title.ru = `Опыт работы (${formatExperienceLong(commercialExperience, 'ru')})`;
 })();
 
 function changeLangAnimatedGrouped() {

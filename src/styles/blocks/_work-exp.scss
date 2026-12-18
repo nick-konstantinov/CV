@@ -1,6 +1,10 @@
 .work-exp {
   padding-top: 2rem;
 
+  .exp__date {
+    white-space: nowrap;
+  }
+
   .exp__item:last-child::after {
     left: 0.5rem;
   }

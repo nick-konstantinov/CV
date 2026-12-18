@@ -1,0 +1,17 @@
+.certificates {
+  order: 2;
+  padding: 2.5rem 0;
+  text-align: center;
+
+  &__item {
+    margin: 1.5rem auto 0;
+
+    .work-examples__media {
+      background: #fff;
+    }
+
+    img {
+      object-fit: contain;
+    }
+  }
+}

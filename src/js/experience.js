@@ -1,8 +1,11 @@
-function getExperienceValue(start) {
+function getExperienceMonths(start) {
   const [year, month] = String(start).split('-').map(Number);
   const now = new Date();
-  const months = Math.max(0, (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month));
-  return Math.floor(months / 6) / 2;
+  return Math.max(0, (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month));
+}
+
+function getExperienceValue(start) {
+  return Math.floor(getExperienceMonths(start) / 6) / 2;
 }
 
 // Russian plural for the full word: год / года / лет.
@@ -21,6 +24,11 @@ function formatExperienceLong(value, lang) {
 }
 
 // Short form for skill chips: "2.5+ yr" / "2.5+ г".
-function formatExperienceShort(value, lang) {
+function formatExperienceShort(start, lang) {
+  const value = getExperienceValue(start);
+  if (value === 0) {
+    const months = getExperienceMonths(start);
+    return `${months || '<1'} ${lang === 'ru' ? 'мес.' : 'mo'}`;
+  }
   return lang === 'ru' ? `${value}+ г` : `${value}+ yr`;
 }
