@@ -610,6 +610,18 @@ const mainPageText = {
     en: 'Send message',
     ru: 'Отправить',
   },
+  'backend-connecting': {
+    en: 'Connecting to the server. This may take a few seconds…',
+    ru: 'Подключаемся к серверу. Это может занять несколько секунд…',
+  },
+  'contact-form__status-waiting': {
+    en: 'Waiting for confirmation that your message was sent…',
+    ru: 'Ждём подтверждения отправки сообщения…',
+  },
+  'ai-chat__waiting': {
+    en: 'Preparing a reply. This may take a few more seconds…',
+    ru: 'Готовим ответ. Это может занять ещё несколько секунд…',
+  },
   'contact-form__status-sending': {
     en: 'Sending…',
     ru: 'Отправляем…',

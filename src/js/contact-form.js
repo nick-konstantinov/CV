@@ -12,7 +12,8 @@
 
   function openModal() {
     if (!modal) return;
-    setStatus(null);
+    window.AppConfig.warmBackend();
+    if (!submitBtn.disabled) setStatus(null);
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
@@ -69,7 +70,7 @@
   function translate(key, fallback) {
     const dict = window.mainPageText && window.mainPageText[key];
     if (!dict) return fallback;
-    const lang = localStorage.getItem('language') || 'en';
+    const lang = document.documentElement.lang;
     return dict[lang] || dict.en || fallback;
   }
 
@@ -163,30 +164,13 @@
       return {ok: true};
     }
 
-    const base = cfg.apiBase || '';
-    const res = await fetch(`${base}/api/contact`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload),
-    });
-
-    let body = null;
-    try {
-      body = await res.json();
-    } catch (_) {
-      // ignore — body may be empty
-    }
-
-    if (!res.ok) {
-      const error = new Error((body && body.error) || `HTTP ${res.status}`);
-      error.code = (body && body.code) || 'server';
-      throw error;
-    }
-    return body || {ok: true};
+    const body = await cfg.postJson('/api/contact', payload);
+    if (!body?.ok) throw new Error('Unconfirmed contact request');
   }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submitBtn.disabled) return;
 
     if (honeypot && honeypot.value) {
       setStatus('success', 'contact-form__status-success', 'Message sent. I will get back to you shortly.');
@@ -210,6 +194,10 @@
 
     setLoading(true);
     setStatus('loading', 'contact-form__status-sending', 'Sending…');
+    const slow = setTimeout(() => {
+      const key = window.AppConfig.isReady() ? 'contact-form__status-waiting' : 'backend-connecting';
+      setStatus('loading', key, 'Waiting for confirmation…');
+    }, 3000);
 
     try {
       await submitToBackend(payload);
@@ -224,6 +212,7 @@
     } catch (err) {
       setStatus('error', 'contact-form__status-error', 'Could not send the message. Please try again or email me directly.');
     } finally {
+      clearTimeout(slow);
       setLoading(false);
     }
   });

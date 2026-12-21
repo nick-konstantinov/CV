@@ -13,7 +13,7 @@ function getAllowedOrigins() {
   return parsed.length ? parsed : DEFAULT_ORIGINS;
 }
 
-function applyCors(req, res) {
+function applyCors(req, res, methods = 'POST, OPTIONS') {
   const allowed = getAllowedOrigins();
   const origin = req.headers.origin || '';
   const localPreview = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket?.remoteAddress)
@@ -26,7 +26,7 @@ function applyCors(req, res) {
   }
 
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', methods);
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Max-Age', '86400');
 

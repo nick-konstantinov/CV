@@ -272,8 +272,13 @@
     hideSuggestions();
     const typing = renderTyping();
     const cfg = window.AppConfig || {};
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 65000);
+    const slow = setTimeout(() => {
+      const key = cfg.isReady() ? 'ai-chat__waiting' : 'backend-connecting';
+      typing.removeAttribute('aria-label');
+      typing.dataset.langKey = key;
+      typing.textContent = translate(key, 'Waiting for a reply…');
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }, 3000);
 
     try {
       if (cfg.chatFakeReply) {
@@ -282,14 +287,7 @@
       }
 
       const history = [...state.messages, userMessage].slice(-12);
-      const res = await fetch(`${cfg.apiBase || ''}/api/chat`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({lang: getLang(), messages: history}),
-        signal: controller.signal,
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const body = await res.json();
+      const body = await cfg.postJson('/api/chat', {lang: getLang(), messages: history});
       const openContact = body.tools?.some(tool => tool.name === 'open_contact_form');
       const reply = openContact
         ? (getLang() === 'ru' ? 'Открыл форму связи.' : 'I opened the contact form.')
@@ -306,7 +304,7 @@
     } catch {
       renderMessage({role: 'assistant', text: offlineReply(text)});
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(slow);
       typing.remove();
       state.pending = false;
       sendBtn.disabled = false;
@@ -324,6 +322,7 @@
   });
 
   function openPanel() {
+    window.AppConfig.warmBackend();
     panel.classList.add('ai-chat__panel--open');
     launcher.classList.add('ai-chat__launcher--hidden');
     launcher.setAttribute('aria-expanded', 'true');
