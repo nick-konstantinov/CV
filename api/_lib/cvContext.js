@@ -19,7 +19,7 @@ LOCATION: ${t('address__text')}
 CONTACTS:
   - Email: nick.konstantinov.job@gmail.com
   - Telegram: https://t.me/nick_konstantinov
-  - LinkedIn: https://www.linkedin.com/in/mikita-kanstantsinau-81b656262/
+  - LinkedIn: https://www.linkedin.com/in/mikita-kanstantsinau/
   - GitHub: https://github.com/nick-konstantinov
 
 LANGUAGES:

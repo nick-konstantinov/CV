@@ -144,6 +144,10 @@
   function offlineReply(text) {
     const ru = getLang() === 'ru';
     const prefix = ru ? 'ИИ временно недоступен. Из резюме: ' : 'AI is temporarily unavailable. From the CV: ';
+    if (/linked\s*in|линкед[иы]н/i.test(text)) {
+      const linkedin = document.querySelector('.contacts__item-text--linkedin');
+      if (linkedin) return prefix + 'LinkedIn: ' + linkedin.href;
+    }
     if (/contact|get in touch|reach him|связаться|связи|контакт|написать|email|почт|телеграм|telegram/i.test(text)) {
       return prefix + 'nick.konstantinov.job@gmail.com · t.me/nick_konstantinov';
     }
